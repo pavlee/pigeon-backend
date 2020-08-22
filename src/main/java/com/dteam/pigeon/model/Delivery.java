@@ -1,6 +1,6 @@
 package com.dteam.pigeon.model;
 
-import java.util.List;
+import java.util.Set;
 
 import javax.persistence.Entity;
 import javax.persistence.EnumType;
@@ -11,15 +11,17 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.ManyToMany;
 import javax.persistence.ManyToOne;
+import javax.persistence.OneToMany;
 import javax.persistence.OneToOne;
 import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
 
-import com.dteam.pigeon.model.enums.ShipmentCategory;
+import com.dteam.pigeon.model.base.Base;
+import com.dteam.pigeon.model.enums.WeightCategory;
 
 @Entity
 @Table(schema = "main")
-public class Post extends Base {
+public class Delivery extends Base {
 
 	/**
 	 * 
@@ -27,18 +29,21 @@ public class Post extends Base {
 	private static final long serialVersionUID = 1L;
 
 	@Id
-	@GeneratedValue(generator = "post_gen", strategy = GenerationType.SEQUENCE)
-	@SequenceGenerator(name = "post_gen", sequenceName = "post_seq")
+	@GeneratedValue(generator = "delivery_gen", strategy = GenerationType.SEQUENCE)
+	@SequenceGenerator(name = "delivery_gen", sequenceName = "delivery_seq")
 	private Long id;
 
 	private String title;
 	private String description;
 	
 	@ManyToOne
-	private Profile profile;
+	private UserProfile profile;
 	
 	@ManyToMany(fetch = FetchType.LAZY)
-	private List<Image> photos;
+	private Set<Image> photos;
+	
+	@OneToMany(fetch = FetchType.LAZY)
+	private Set<Bid> bids;
 	
 	@OneToOne
 	private GMapsLocation location;
@@ -47,7 +52,7 @@ public class Post extends Base {
 	private GMapsLocation targetLocation;
 	
 	@Enumerated(EnumType.STRING)
-	private ShipmentCategory shipmentCategory;
+	private WeightCategory weightCategory;
 	
 	private Long views;
 
@@ -75,20 +80,12 @@ public class Post extends Base {
 		this.description = description;
 	}
 
-	public Profile getProfile() {
+	public UserProfile getProfile() {
 		return profile;
 	}
 
-	public void setProfile(Profile profile) {
+	public void setProfile(UserProfile profile) {
 		this.profile = profile;
-	}
-
-	public List<Image> getPhotos() {
-		return photos;
-	}
-
-	public void setPhotos(List<Image> photos) {
-		this.photos = photos;
 	}
 
 	public GMapsLocation getLocation() {
@@ -107,12 +104,12 @@ public class Post extends Base {
 		this.targetLocation = targetLocation;
 	}
 
-	public ShipmentCategory getShipmentCategory() {
-		return shipmentCategory;
+	public WeightCategory getShipmentCategory() {
+		return weightCategory;
 	}
 
-	public void setShipmentCategory(ShipmentCategory shipmentCategory) {
-		this.shipmentCategory = shipmentCategory;
+	public void setShipmentCategory(WeightCategory weightCategory) {
+		this.weightCategory = weightCategory;
 	}
 
 	public Long getViews() {
@@ -121,6 +118,22 @@ public class Post extends Base {
 
 	public void setViews(Long views) {
 		this.views = views;
+	}
+
+	public Set<Image> getPhotos() {
+		return photos;
+	}
+
+	public void setPhotos(Set<Image> photos) {
+		this.photos = photos;
+	}
+
+	public Set<Bid> getBids() {
+		return bids;
+	}
+
+	public void setBids(Set<Bid> bids) {
+		this.bids = bids;
 	}
 	
 }

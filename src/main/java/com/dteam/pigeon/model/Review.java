@@ -8,6 +8,9 @@ import javax.persistence.ManyToOne;
 import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
 
+import com.dteam.pigeon.model.base.Base;
+import com.dteam.pigeon.model.base.Profile;
+
 @Entity
 @Table(schema = "main")
 public class Review extends Base {
@@ -23,10 +26,10 @@ public class Review extends Base {
 	private Long id;
 
 	@ManyToOne
-	private Profile profile;
+	private DelivererProfile profile;
 
 	@ManyToOne
-	private Profile postedBy;
+	private UserProfile postedBy;
 
 	private String review;
 	private Integer stars;
@@ -43,15 +46,11 @@ public class Review extends Base {
 		return profile;
 	}
 
-	public void setProfile(Profile profile) {
-		this.profile = profile;
-	}
-
-	public Profile getPostedBy() {
+	public UserProfile getPostedBy() {
 		return postedBy;
 	}
 
-	public void setPostedBy(Profile postedBy) {
+	public void setPostedBy(UserProfile postedBy) {
 		this.postedBy = postedBy;
 	}
 
@@ -69,6 +68,10 @@ public class Review extends Base {
 
 	public void setStars(Integer stars) {
 		this.stars = stars;
+	}
+
+	public void setProfile(DelivererProfile profile) {
+		this.profile = profile;
 	}
 
 }

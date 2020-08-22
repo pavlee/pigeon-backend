@@ -1,4 +1,4 @@
-package com.dteam.pigeon.model;
+package com.dteam.pigeon.model.base;
 
 import java.io.Serializable;
 import java.util.Date;
@@ -9,6 +9,11 @@ import javax.persistence.TemporalType;
 
 @MappedSuperclass
 public abstract class Base implements Serializable {
+
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 
 	@Temporal(TemporalType.TIMESTAMP)
 	protected Date createdDate;

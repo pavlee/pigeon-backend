@@ -7,6 +7,8 @@ import javax.persistence.Id;
 import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
 
+import com.dteam.pigeon.model.base.Base;
+
 @Entity
 @Table(schema = "main")
 public class Image extends Base {

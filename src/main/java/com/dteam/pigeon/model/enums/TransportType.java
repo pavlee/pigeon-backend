@@ -1,10 +1,10 @@
 package com.dteam.pigeon.model.enums;
 
-public enum ShipmentCategory {
+public enum TransportType {
 
-	LIGHT("~5kg"), MEDIUM("5kg-50kg"), HEAVY("50kg~");
+	INTERCITY("Medjugradski transport"), INTRACITY("Gradski transport"), INTERSTATE("Medjudrzavni transport");
 
-	ShipmentCategory(String name) {
+	TransportType(String name) {
 		this.name = name;
 	}
 
