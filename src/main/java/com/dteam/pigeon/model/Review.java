@@ -1,6 +1,7 @@
 package com.dteam.pigeon.model;
 
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
@@ -24,8 +25,8 @@ public class Review extends Base {
 	@GeneratedValue(generator = "review_gen", strategy = GenerationType.SEQUENCE)
 	@SequenceGenerator(name = "review_gen", sequenceName = "review_seq")
 	private Long id;
-
-	@ManyToOne
+	
+	@ManyToOne(fetch = FetchType.LAZY)
 	private DelivererProfile profile;
 
 	@ManyToOne

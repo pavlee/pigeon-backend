@@ -1,5 +1,7 @@
 package com.dteam.pigeon.controller;
 
+import java.util.Date;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -36,17 +38,24 @@ public class ProfilesController {
 		} else if ("user".equalsIgnoreCase(type)) {
 			return users.findByUsername(username).stream().findFirst().orElse(null);
 		} else {
+			// FIXME poruka se ne prikazuje u odgovoru
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid profile type. Possible types: [deliverer, user]", null);
 		}
 	}
 	
 	@PostMapping(path = "user")
 	public void createUserProfile(@RequestBody(required = true) UserProfile profile) {
+		Date now = new Date();
+		profile.setCreatedDate(now);
+		profile.setModifiedDate(now);
 		users.save(profile);
 	}
 	
 	@PostMapping(path = "deliverer")
 	public void createDelivererProfile(@RequestBody(required = true) DelivererProfile profile) {
+		Date now = new Date();
+		profile.setCreatedDate(now);
+		profile.setModifiedDate(now);
 		deliverers.save(profile);
 	}
 	

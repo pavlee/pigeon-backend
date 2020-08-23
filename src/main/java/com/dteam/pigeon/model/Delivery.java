@@ -1,7 +1,11 @@
 package com.dteam.pigeon.model;
 
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
+import javax.persistence.CascadeType;
 import javax.persistence.Entity;
 import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
@@ -9,7 +13,8 @@ import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
-import javax.persistence.ManyToMany;
+import javax.persistence.JoinColumn;
+import javax.persistence.JoinTable;
 import javax.persistence.ManyToOne;
 import javax.persistence.OneToMany;
 import javax.persistence.OneToOne;
@@ -18,6 +23,7 @@ import javax.persistence.Table;
 
 import com.dteam.pigeon.model.base.Base;
 import com.dteam.pigeon.model.enums.WeightCategory;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 @Entity
 @Table(schema = "main")
@@ -32,23 +38,34 @@ public class Delivery extends Base {
 	@GeneratedValue(generator = "delivery_gen", strategy = GenerationType.SEQUENCE)
 	@SequenceGenerator(name = "delivery_gen", sequenceName = "delivery_seq")
 	private Long id;
+	
+	@JsonProperty(access = JsonProperty.Access.READ_ONLY)
+	private boolean visible;
+	
+	@JsonProperty(access = JsonProperty.Access.READ_ONLY)
+	private boolean deleted;
 
 	private String title;
 	private String description;
 	
 	@ManyToOne
+	@JsonProperty(access = JsonProperty.Access.READ_ONLY)
 	private UserProfile profile;
 	
-	@ManyToMany(fetch = FetchType.LAZY)
-	private Set<Image> photos;
-	
+	@OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+	@JoinTable(name = "delivery_photo", schema = "main", 
+		joinColumns = @JoinColumn(name = "delivery_id"),
+		inverseJoinColumns = @JoinColumn(name = "photo_id"))
+	@JsonProperty(access = JsonProperty.Access.READ_ONLY)
+	private List<Image> photos = new ArrayList<>();	
 	@OneToMany(fetch = FetchType.LAZY)
+	@JsonProperty(access = JsonProperty.Access.READ_ONLY)
 	private Set<Bid> bids;
 	
-	@OneToOne
+	@OneToOne(cascade = CascadeType.ALL)
 	private GMapsLocation location;
 	
-	@OneToOne
+	@OneToOne(cascade = CascadeType.ALL)
 	private GMapsLocation targetLocation;
 	
 	@Enumerated(EnumType.STRING)
@@ -120,11 +137,11 @@ public class Delivery extends Base {
 		this.views = views;
 	}
 
-	public Set<Image> getPhotos() {
+	public List<Image> getPhotos() {
 		return photos;
 	}
 
-	public void setPhotos(Set<Image> photos) {
+	public void setPhotos(List<Image> photos) {
 		this.photos = photos;
 	}
 
@@ -134,6 +151,30 @@ public class Delivery extends Base {
 
 	public void setBids(Set<Bid> bids) {
 		this.bids = bids;
+	}
+
+	public boolean isVisible() {
+		return visible;
+	}
+
+	public void setVisible(boolean visible) {
+		this.visible = visible;
+	}
+
+	public boolean isDeleted() {
+		return deleted;
+	}
+
+	public void setDeleted(boolean deleted) {
+		this.deleted = deleted;
+	}
+
+	public WeightCategory getWeightCategory() {
+		return weightCategory;
+	}
+
+	public void setWeightCategory(WeightCategory weightCategory) {
+		this.weightCategory = weightCategory;
 	}
 	
 }

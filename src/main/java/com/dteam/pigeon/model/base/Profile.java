@@ -36,36 +36,36 @@ public abstract class Profile extends Base {
 	
 	@ManyToMany(fetch = FetchType.LAZY)
 	protected Set<UserSetting> settings;
-	
-	protected String getName() {
+
+	public String getName() {
 		return name;
 	}
 
-	protected void setName(String name) {
+	public void setName(String name) {
 		this.name = name;
 	}
 
-	protected String getUsername() {
+	public String getUsername() {
 		return username;
 	}
 
-	protected void setUsername(String username) {
+	public void setUsername(String username) {
 		this.username = username;
 	}
 
-	protected Image getPhoto() {
+	public Image getPhoto() {
 		return photo;
 	}
 
-	protected void setPhoto(Image photo) {
+	public void setPhoto(Image photo) {
 		this.photo = photo;
 	}
 
-	protected Address getAddress() {
+	public Address getAddress() {
 		return address;
 	}
 
-	protected void setAddress(Address address) {
+	public void setAddress(Address address) {
 		this.address = address;
 	}
 
@@ -85,4 +85,12 @@ public abstract class Profile extends Base {
 		this.reviewCount = reviewCount;
 	}
 
+	public Set<UserSetting> getSettings() {
+		return settings;
+	}
+
+	public void setSettings(Set<UserSetting> settings) {
+		this.settings = settings;
+	}
+	
 }

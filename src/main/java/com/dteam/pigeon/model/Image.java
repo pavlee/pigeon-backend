@@ -25,6 +25,7 @@ public class Image extends Base {
 
 	private String path;
 	private String thumbnailPath;
+	private boolean main;
 
 	public Long getId() {
 		return id;
@@ -48,6 +49,14 @@ public class Image extends Base {
 
 	public void setThumbnailPath(String thumbnailPath) {
 		this.thumbnailPath = thumbnailPath;
+	}
+
+	public boolean isMain() {
+		return main;
+	}
+
+	public void setMain(boolean main) {
+		this.main = main;
 	}
 
 }
