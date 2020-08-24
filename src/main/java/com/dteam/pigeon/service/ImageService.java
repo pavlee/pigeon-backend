@@ -65,6 +65,7 @@ public class ImageService {
 		Date now = new Date();
 		newImage.setCreatedDate(now);
 		newImage.setModifiedDate(now);
+		delivery.getPhotos().add(newImage);
 		deliveries.save(delivery);
 	}
 

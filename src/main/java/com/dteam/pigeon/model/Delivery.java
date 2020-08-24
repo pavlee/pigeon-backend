@@ -1,7 +1,6 @@
 package com.dteam.pigeon.model;
 
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -58,6 +57,7 @@ public class Delivery extends Base {
 		inverseJoinColumns = @JoinColumn(name = "photo_id"))
 	@JsonProperty(access = JsonProperty.Access.READ_ONLY)
 	private List<Image> photos = new ArrayList<>();	
+	
 	@OneToMany(fetch = FetchType.LAZY)
 	@JsonProperty(access = JsonProperty.Access.READ_ONLY)
 	private Set<Bid> bids;
