@@ -9,6 +9,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.domain.Sort.Direction;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -17,8 +18,11 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
 
+import com.dteam.pigeon.data.DelivererProfileRepository;
 import com.dteam.pigeon.data.ReviewRepository;
+import com.dteam.pigeon.model.DelivererProfile;
 import com.dteam.pigeon.model.Review;
 
 @RestController
@@ -27,6 +31,9 @@ public class ReviewController {
 
 	@Autowired
 	private ReviewRepository reviews;
+	
+	@Autowired
+	private DelivererProfileRepository deliverers;
 	
 	@GetMapping
 	public List<Review> getReviews(
@@ -40,9 +47,23 @@ public class ReviewController {
 		return result.getContent();
 	}
 	
-	@PostMapping
-	public void createReview(@RequestBody(required = true) Review review) {
-		review.setCreatedDate(new Date());
+	@PostMapping(path = "/{username}")
+	public void createReview(@RequestBody(required = true) Review review, 
+			@PathVariable("username") String username, 
+			@RequestParam(value = "account", defaultValue = "deliverer") String account) {
+		
+		if (account.equals("deliverer")) {
+			DelivererProfile profile = deliverers.findByUsername(username).stream().findFirst().orElse(null);
+			review.setProfile(profile);
+		} else if (account.equals("user")) {
+			// TODO
+		} else {
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid profile type. Possible types: [deliverer, user]", null);
+		}
+		
+		Date now = new Date();
+		review.setCreatedDate(now);
+		review.setModifiedDate(now);
 		reviews.save(review);
 	}
 	
