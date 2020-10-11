@@ -1,4 +1,4 @@
-FROM openjdk:14-alpine
+FROM openjdk:11-slim
 LABEL maintainer="Pavle Milic <pavlee43@gmail.com>"
 
 SHELL ["/bin/sh", "-c"]
@@ -6,19 +6,19 @@ SHELL ["/bin/sh", "-c"]
 ENV SPRING_CONFIG_NAME application
 ENV SPRING_CONFIG_LOCATION /opt/pigeon/
 
-RUN addgroup pigeon \
-    && adduser -D -G pigeon pigeon
-RUN mkdir /usr/pigeon/ \
+RUN adduser pigeon \
+    && adduser pigeon pigeon
+RUN mkdir /opt/pigeon/ \
 	&& mkdir /opt/pigeon/resources \ 
 	&& mkdir /opt/pigeon/resources/images \
 	&& mkdir /opt/pigeon/resources/thumbnails
 
-COPY target/pigeon-*.jar /usr/pigeon/pigeon.jar
+COPY target/pigeon-*.jar /opt/pigeon/pigeon.jar
 COPY /conf/test/application.properties /opt/pigeon/
-WORKDIR /usr/pigeon/
+WORKDIR /opt/pigeon/
 RUN chmod 555 pigeon.jar
 
 USER pigeon
 
 CMD ["java", "-jar", "pigeon.jar"]
-EXPOSE 8080
+EXPOSE 8081
