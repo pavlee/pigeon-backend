@@ -34,8 +34,6 @@ public class DelivererProfile extends Profile {
 	
 	@Column(columnDefinition = "TEXT")
 	protected String description;
-	
-	private boolean legalEntity;
 
 	@OneToOne
 	private Image idDocumentPhoto;
@@ -62,14 +60,6 @@ public class DelivererProfile extends Profile {
 
 	public void setJmbg(String jmbg) {
 		this.jmbg = jmbg;
-	}
-
-	public boolean isLegalEntity() {
-		return legalEntity;
-	}
-
-	public void setLegalEntity(boolean legalEntity) {
-		this.legalEntity = legalEntity;
 	}
 
 	public Image getIdDocumentPhoto() {

@@ -31,7 +31,6 @@ public class BidController {
 	@PostMapping(path = "/{deliveryId}")
 	public void createBid(@RequestBody(required = true) Bid bid, 
 			@PathVariable("deliveryId") Long deliveryId) {
-		
 		Delivery delivery = deliveries.findById(deliveryId).orElse(null);
 
 		if (delivery == null) {

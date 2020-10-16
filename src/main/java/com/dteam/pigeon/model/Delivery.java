@@ -1,9 +1,12 @@
 package com.dteam.pigeon.model;
 
+import com.dteam.pigeon.model.base.Base;
+import com.dteam.pigeon.model.enums.WeightCategory;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
-
 import javax.persistence.CascadeType;
 import javax.persistence.Entity;
 import javax.persistence.EnumType;
@@ -19,10 +22,6 @@ import javax.persistence.OneToMany;
 import javax.persistence.OneToOne;
 import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
-
-import com.dteam.pigeon.model.base.Base;
-import com.dteam.pigeon.model.enums.WeightCategory;
-import com.fasterxml.jackson.annotation.JsonProperty;
 
 @Entity
 @Table(schema = "main")
@@ -56,11 +55,7 @@ public class Delivery extends Base {
 		joinColumns = @JoinColumn(name = "delivery_id"),
 		inverseJoinColumns = @JoinColumn(name = "photo_id"))
 	@JsonProperty(access = JsonProperty.Access.READ_ONLY)
-	private List<Image> photos = new ArrayList<>();	
-	
-	@OneToMany(fetch = FetchType.LAZY)
-	@JsonProperty(access = JsonProperty.Access.READ_ONLY)
-	private Set<Bid> bids;
+	private List<Image> photos = new ArrayList<>();
 	
 	@OneToOne(cascade = CascadeType.ALL)
 	private GMapsLocation location;
@@ -72,6 +67,19 @@ public class Delivery extends Base {
 	private WeightCategory weightCategory;
 	
 	private Long views;
+
+	private Integer startHour;
+	private Integer endHour;
+
+	// should be selected from predefined Vehicle list from Company entity
+	private String vehicle;
+
+	// should be set from tariff or entered manually if custom - both options should exist
+	private BigDecimal price;
+
+	// should be set from tariff or entered manually if custom - both options should exist
+	private Integer weightFrom;
+	private Integer weightTo;
 
 	public Long getId() {
 		return id;
@@ -145,14 +153,6 @@ public class Delivery extends Base {
 		this.photos = photos;
 	}
 
-	public Set<Bid> getBids() {
-		return bids;
-	}
-
-	public void setBids(Set<Bid> bids) {
-		this.bids = bids;
-	}
-
 	public boolean isVisible() {
 		return visible;
 	}
@@ -176,5 +176,52 @@ public class Delivery extends Base {
 	public void setWeightCategory(WeightCategory weightCategory) {
 		this.weightCategory = weightCategory;
 	}
-	
+
+	public Integer getStartHour() {
+		return startHour;
+	}
+
+	public void setStartHour(Integer startHour) {
+		this.startHour = startHour;
+	}
+
+	public Integer getEndHour() {
+		return endHour;
+	}
+
+	public void setEndHour(Integer endHour) {
+		this.endHour = endHour;
+	}
+
+	public String getVehicle() {
+		return vehicle;
+	}
+
+	public void setVehicle(String vehicle) {
+		this.vehicle = vehicle;
+	}
+
+	public BigDecimal getPrice() {
+		return price;
+	}
+
+	public void setPrice(BigDecimal price) {
+		this.price = price;
+	}
+
+	public Integer getWeightFrom() {
+		return weightFrom;
+	}
+
+	public void setWeightFrom(Integer weightFrom) {
+		this.weightFrom = weightFrom;
+	}
+
+	public Integer getWeightTo() {
+		return weightTo;
+	}
+
+	public void setWeightTo(Integer weightTo) {
+		this.weightTo = weightTo;
+	}
 }
