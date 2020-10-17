@@ -12,38 +12,46 @@ import javax.persistence.Table;
 @Table(schema = "codelist")
 public class Place {
 
-	@Id
-	@GeneratedValue(generator = "place_gen", strategy = GenerationType.SEQUENCE)
-	@SequenceGenerator(name = "place_gen", sequenceName = "place_seq")
-	private Long id;
+    @Id
+    @GeneratedValue(generator = "place_gen", strategy = GenerationType.SEQUENCE)
+    @SequenceGenerator(name = "place_gen", sequenceName = "place_seq")
+    private Long id;
 
-	@ManyToOne
-	private Municipality municipality;
-	
-	private String name;
+    @ManyToOne
+    private Municipality municipality;
 
-	public Long getId() {
-		return id;
-	}
+    private String name;
+    private String code;
 
-	public void setId(Long id) {
-		this.id = id;
-	}
+    public Long getId() {
+        return id;
+    }
 
-	public String getName() {
-		return name;
-	}
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-	public void setName(String name) {
-		this.name = name;
-	}
+    public String getName() {
+        return name;
+    }
 
-	public Municipality getMunicipality() {
-		return municipality;
-	}
+    public void setName(String name) {
+        this.name = name;
+    }
 
-	public void setMunicipality(Municipality municipality) {
-		this.municipality = municipality;
-	}
+    public Municipality getMunicipality() {
+        return municipality;
+    }
 
+    public void setMunicipality(Municipality municipality) {
+        this.municipality = municipality;
+    }
+
+    public String getCode() {
+        return code;
+    }
+
+    public void setCode(String code) {
+        this.code = code;
+    }
 }

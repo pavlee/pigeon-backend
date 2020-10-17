@@ -2,6 +2,7 @@ package com.dteam.pigeon.model.base;
 
 import java.util.Set;
 
+import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.FetchType;
 import javax.persistence.ManyToMany;
@@ -11,86 +12,108 @@ import javax.persistence.OneToOne;
 import com.dteam.pigeon.model.Address;
 import com.dteam.pigeon.model.Image;
 import com.dteam.pigeon.model.UserSetting;
+import javax.persistence.Transient;
 
 @MappedSuperclass
 public abstract class Profile extends Base {
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 1L;
+    /**
+     *
+     */
+    private static final long serialVersionUID = 1L;
 
-	@Column(length = 30)
-	protected String name;
+    @Column(length = 30)
+    protected String name;
 
-	protected String username;
+    protected String username;
 
-	@OneToOne
-	protected Image photo;
-	
-	@OneToOne
-	protected Address address;
-	
-	protected Double rating;
-	protected Integer reviewCount;
-	
-	@ManyToMany(fetch = FetchType.LAZY)
-	protected Set<UserSetting> settings;
+    protected String email;
 
-	public String getName() {
-		return name;
-	}
+    @OneToOne
+    protected Image photo;
 
-	public void setName(String name) {
-		this.name = name;
-	}
+    @OneToOne(cascade = CascadeType.ALL)
+    protected Address address;
 
-	public String getUsername() {
-		return username;
-	}
+    // ovo se apdejtuje kroz posebni endpoint
+    protected Double rating;
+    protected Integer reviewCount;
 
-	public void setUsername(String username) {
-		this.username = username;
-	}
+    @ManyToMany(fetch = FetchType.LAZY)
+    protected Set<UserSetting> settings;
 
-	public Image getPhoto() {
-		return photo;
-	}
+    @Transient
+    protected String password;
 
-	public void setPhoto(Image photo) {
-		this.photo = photo;
-	}
+    public String getName() {
+        return name;
+    }
 
-	public Address getAddress() {
-		return address;
-	}
+    public void setName(String name) {
+        this.name = name;
+    }
 
-	public void setAddress(Address address) {
-		this.address = address;
-	}
+    public String getUsername() {
+        return username;
+    }
 
-	public Double getRating() {
-		return rating;
-	}
+    public void setUsername(String username) {
+        this.username = username;
+    }
 
-	public void setRating(Double rating) {
-		this.rating = rating;
-	}
+    public Image getPhoto() {
+        return photo;
+    }
 
-	public Integer getReviewCount() {
-		return reviewCount;
-	}
+    public void setPhoto(Image photo) {
+        this.photo = photo;
+    }
 
-	public void setReviewCount(Integer reviewCount) {
-		this.reviewCount = reviewCount;
-	}
+    public Address getAddress() {
+        return address;
+    }
 
-	public Set<UserSetting> getSettings() {
-		return settings;
-	}
+    public void setAddress(Address address) {
+        this.address = address;
+    }
 
-	public void setSettings(Set<UserSetting> settings) {
-		this.settings = settings;
-	}
-	
+    public Double getRating() {
+        return rating;
+    }
+
+    public void setRating(Double rating) {
+        this.rating = rating;
+    }
+
+    public Integer getReviewCount() {
+        return reviewCount;
+    }
+
+    public void setReviewCount(Integer reviewCount) {
+        this.reviewCount = reviewCount;
+    }
+
+    public Set<UserSetting> getSettings() {
+        return settings;
+    }
+
+    public void setSettings(Set<UserSetting> settings) {
+        this.settings = settings;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
 }
