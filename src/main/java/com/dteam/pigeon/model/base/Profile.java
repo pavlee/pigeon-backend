@@ -1,17 +1,15 @@
 package com.dteam.pigeon.model.base;
 
+import com.dteam.pigeon.model.Address;
+import com.dteam.pigeon.model.Image;
+import com.dteam.pigeon.model.UserSetting;
 import java.util.Set;
-
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.FetchType;
 import javax.persistence.ManyToMany;
 import javax.persistence.MappedSuperclass;
 import javax.persistence.OneToOne;
-
-import com.dteam.pigeon.model.Address;
-import com.dteam.pigeon.model.Image;
-import com.dteam.pigeon.model.UserSetting;
 import javax.persistence.Transient;
 
 @MappedSuperclass
@@ -34,6 +32,8 @@ public abstract class Profile extends Base {
 
     @OneToOne(cascade = CascadeType.ALL)
     protected Address address;
+
+    protected String phoneNumber;
 
     // ovo se apdejtuje kroz posebni endpoint
     protected Double rating;
@@ -115,5 +115,13 @@ public abstract class Profile extends Base {
 
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    public String getPhoneNumber() {
+        return phoneNumber;
+    }
+
+    public void setPhoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
     }
 }

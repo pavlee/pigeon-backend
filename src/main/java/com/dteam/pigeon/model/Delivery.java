@@ -6,7 +6,6 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 import javax.persistence.CascadeType;
 import javax.persistence.Entity;
 import javax.persistence.EnumType;
@@ -68,11 +67,9 @@ public class Delivery extends Base {
 	
 	private Long views;
 
+	// hours should be for current day
 	private Integer startHour;
 	private Integer endHour;
-
-	// should be selected from predefined Vehicle list from Company entity
-	private String vehicle;
 
 	// should be set from tariff or entered manually if custom - both options should exist
 	private BigDecimal price;
@@ -191,14 +188,6 @@ public class Delivery extends Base {
 
 	public void setEndHour(Integer endHour) {
 		this.endHour = endHour;
-	}
-
-	public String getVehicle() {
-		return vehicle;
-	}
-
-	public void setVehicle(String vehicle) {
-		this.vehicle = vehicle;
 	}
 
 	public BigDecimal getPrice() {
