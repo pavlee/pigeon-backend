@@ -38,6 +38,18 @@ public class ImageController {
 			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
 		}
 	}
+
+	@PostMapping("/user/{username}")
+	public ResponseEntity uploadProfilePhoto(@PathVariable("username") String username,
+									  @RequestParam("file") MultipartFile file) {
+
+		try {
+			imageService.saveProfilePhoto(username, file);
+			return ResponseEntity.status(HttpStatus.CREATED).build();
+		} catch (IOException e) {
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+		}
+	}
 	
 	@DeleteMapping(path = "/{id}")
 	public void deleteImage(@PathVariable("id") Long id) {

@@ -3,6 +3,7 @@ package com.dteam.pigeon.model.base;
 import com.dteam.pigeon.model.Address;
 import com.dteam.pigeon.model.Image;
 import com.dteam.pigeon.model.UserSetting;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Set;
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
@@ -27,7 +28,7 @@ public abstract class Profile extends Base {
 
     protected String email;
 
-    @OneToOne
+    @OneToOne(cascade = CascadeType.ALL)
     protected Image photo;
 
     @OneToOne(cascade = CascadeType.ALL)
@@ -36,7 +37,10 @@ public abstract class Profile extends Base {
     protected String phoneNumber;
 
     // ovo se apdejtuje kroz posebni endpoint
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     protected Double rating;
+
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     protected Integer reviewCount;
 
     @ManyToMany(fetch = FetchType.LAZY)

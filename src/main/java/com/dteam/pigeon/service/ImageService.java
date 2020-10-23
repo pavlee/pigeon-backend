@@ -1,5 +1,12 @@
 package com.dteam.pigeon.service;
 
+import com.dteam.pigeon.data.DelivererProfileRepository;
+import com.dteam.pigeon.data.DeliveryRepository;
+import com.dteam.pigeon.data.UserProfileRepository;
+import com.dteam.pigeon.model.DelivererProfile;
+import com.dteam.pigeon.model.Delivery;
+import com.dteam.pigeon.model.UserProfile;
+import com.dteam.pigeon.model.base.Profile;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -10,9 +17,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.text.SimpleDateFormat;
 import java.util.Date;
-
 import javax.imageio.ImageIO;
-
 import org.imgscalr.Scalr;
 import org.imgscalr.Scalr.Mode;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,9 +25,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
-
-import com.dteam.pigeon.data.DeliveryRepository;
-import com.dteam.pigeon.model.Delivery;
 
 @Service
 @Transactional
@@ -33,18 +35,54 @@ public class ImageService {
 
 	@Value("${thumbnails.dir}")
 	private String THUMBNAILS_DIR;
+
+	private String CONTEXT_DIR_PROFILES = "profiles";
+	private String CONTEXT_DIR_DELIVERY = "deliveries";
 	
 	private Integer THUMBNAILS_SIZE = 400;
 
 	@Autowired
 	private DeliveryRepository deliveries;
 
+	@Autowired
+	private UserProfileRepository userRepository;
+
+	@Autowired
+	private DelivererProfileRepository delivererRepository;
+
+	public void saveProfilePhoto(String username, MultipartFile file) throws IOException {
+		Path fullSizeImage = saveImage(file, CONTEXT_DIR_PROFILES);
+		Path thumbnailImage = generateThumbnail(fullSizeImage, CONTEXT_DIR_PROFILES);
+
+		com.dteam.pigeon.model.Image photo = new com.dteam.pigeon.model.Image();
+		photo.setPath(fullSizeImage.getFileName().toString());
+		photo.setThumbnailPath(thumbnailImage.getFileName().toString());
+
+		Profile profile = userRepository.findByUsername(username).stream().findFirst().orElse(null);
+		if (profile == null) {
+			profile = delivererRepository.findByUsername(username).stream().findFirst().orElse(null);
+		}
+
+		Date now = new Date();
+		photo.setCreatedDate(now);
+		photo.setModifiedDate(now);
+		profile.setPhoto(photo);
+
+		if (profile instanceof UserProfile) {
+			userRepository.save((UserProfile) profile);
+		} else {
+			delivererRepository.save((DelivererProfile) profile);
+		}
+
+	}
+
 	public void saveDeliveryPhoto(Long deliveryId, MultipartFile file, boolean mainPhoto) throws IOException {
+		String contextDir = "deliveries";
 		// save full size image
-		Path fullSizeImage = saveImage(file);
+		Path fullSizeImage = saveImage(file, CONTEXT_DIR_DELIVERY);
 		
 		// save thumbnail
-		Path thumbnailImage = generateThumbnail(fullSizeImage);
+		Path thumbnailImage = generateThumbnail(fullSizeImage, CONTEXT_DIR_DELIVERY);
 		
 		Delivery delivery = deliveries.findById(deliveryId).get();
 		com.dteam.pigeon.model.Image newImage = new com.dteam.pigeon.model.Image();
@@ -69,7 +107,7 @@ public class ImageService {
 		deliveries.save(delivery);
 	}
 
-	private Path saveImage(MultipartFile file) throws IOException {
+	private Path saveImage(MultipartFile file, String contextDir) throws IOException {
 		byte[] fileBytes = file.getBytes();
 		String originalFilename = file.getOriginalFilename();
 		String extension;
@@ -86,7 +124,7 @@ public class ImageService {
 		String fileName = sdf.format(new Date());
 		fileName = fileName + "." + extension;
 
-		Path storageLocation = Paths.get(IMAGES_DIR);
+		Path storageLocation = Paths.get(IMAGES_DIR, contextDir);
 		Path fullPath = storageLocation.resolve(fileName);
 
 		// write photo to file system
@@ -94,10 +132,10 @@ public class ImageService {
 		return fullPath;
 	}
 
-	private Path generateThumbnail(Path path) throws IOException {
+	private Path generateThumbnail(Path path, String contextDir) throws IOException {
 		String fileName = path.getFileName().toString();
 		String extension = fileName.substring(fileName.lastIndexOf('.') + 1);
-		Path thumbnailPath = Paths.get(THUMBNAILS_DIR, fileName);
+		Path thumbnailPath = Paths.get(THUMBNAILS_DIR, contextDir, fileName);
 		
 		BufferedImage image = ImageIO.read(path.toFile());
 		int height = image.getHeight();

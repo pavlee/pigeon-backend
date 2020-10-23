@@ -2,6 +2,7 @@ package com.dteam.pigeon.model;
 
 import java.util.Set;
 
+import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
@@ -19,87 +20,96 @@ import com.dteam.pigeon.model.base.Profile;
 @Table(schema = "main")
 public class DelivererProfile extends Profile {
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 1L;
+    /**
+     *
+     */
+    private static final long serialVersionUID = 1L;
 
-	@Id
-	@GeneratedValue(generator = "deliverer_profile_gen", strategy = GenerationType.SEQUENCE)
-	@SequenceGenerator(name = "deliverer_profile_gen", sequenceName = "deliverer_profile_seq")
-	private Long id;
+    @Id
+    @GeneratedValue(generator = "deliverer_profile_gen", strategy = GenerationType.SEQUENCE)
+    @SequenceGenerator(name = "deliverer_profile_gen", sequenceName = "deliverer_profile_seq")
+    private Long id;
 
-	@Column(length = 13)
-	private String jmbg;
-	
-	@Column(columnDefinition = "TEXT")
-	protected String description;
+    @Column(length = 13)
+    private String jmbg;
 
-	@OneToOne
-	private Image idDocumentPhoto;
+    @Column(columnDefinition = "TEXT")
+    private String description;
 
-	private Integer numberOfVehicles;
+    @OneToOne
+    private Image idDocumentPhoto;
 
-	@OneToMany(mappedBy = "profile", fetch = FetchType.LAZY)
-	private Set<Review> reviews;
+    private Integer numberOfVehicles;
 
-	@OneToMany(mappedBy = "deliverer", fetch = FetchType.LAZY)
-	private Set<Tariff> tariffs;
-	
-	public Long getId() {
-		return id;
-	}
+    @OneToMany(mappedBy = "profile", fetch = FetchType.LAZY)
+    private Set<Review> reviews;
 
-	public void setId(Long id) {
-		this.id = id;
-	}
+    @OneToMany(mappedBy = "deliverer", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    private Set<Tariff> tariffs;
 
-	public String getJmbg() {
-		return jmbg;
-	}
+    private boolean legalEntity;
 
-	public void setJmbg(String jmbg) {
-		this.jmbg = jmbg;
-	}
+    public Long getId() {
+        return id;
+    }
 
-	public Image getIdDocumentPhoto() {
-		return idDocumentPhoto;
-	}
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-	public void setIdDocumentPhoto(Image idDocumentPhoto) {
-		this.idDocumentPhoto = idDocumentPhoto;
-	}
+    public String getJmbg() {
+        return jmbg;
+    }
 
-	public Integer getNumberOfVehicles() {
-		return numberOfVehicles;
-	}
+    public void setJmbg(String jmbg) {
+        this.jmbg = jmbg;
+    }
 
-	public void setNumberOfVehicles(Integer numberOfVehicles) {
-		this.numberOfVehicles = numberOfVehicles;
-	}
+    public Image getIdDocumentPhoto() {
+        return idDocumentPhoto;
+    }
 
-	public String getDescription() {
-		return description;
-	}
+    public void setIdDocumentPhoto(Image idDocumentPhoto) {
+        this.idDocumentPhoto = idDocumentPhoto;
+    }
 
-	public void setDescription(String description) {
-		this.description = description;
-	}
+    public Integer getNumberOfVehicles() {
+        return numberOfVehicles;
+    }
 
-	public Set<Review> getReviews() {
-		return reviews;
-	}
+    public void setNumberOfVehicles(Integer numberOfVehicles) {
+        this.numberOfVehicles = numberOfVehicles;
+    }
 
-	public void setReviews(Set<Review> reviews) {
-		this.reviews = reviews;
-	}
+    public String getDescription() {
+        return description;
+    }
 
-	public Set<Tariff> getTariffs() {
-		return tariffs;
-	}
+    public void setDescription(String description) {
+        this.description = description;
+    }
 
-	public void setTariffs(Set<Tariff> tariffs) {
-		this.tariffs = tariffs;
-	}
+    public Set<Review> getReviews() {
+        return reviews;
+    }
 
+    public void setReviews(Set<Review> reviews) {
+        this.reviews = reviews;
+    }
+
+    public Set<Tariff> getTariffs() {
+        return tariffs;
+    }
+
+    public void setTariffs(Set<Tariff> tariffs) {
+        this.tariffs = tariffs;
+    }
+
+    public boolean isLegalEntity() {
+        return legalEntity;
+    }
+
+    public void setLegalEntity(boolean legalEntity) {
+        this.legalEntity = legalEntity;
+    }
 }
