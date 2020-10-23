@@ -1,7 +1,9 @@
 package com.dteam.pigeon.controller;
 
 import com.dteam.pigeon.data.SettingRepository;
+import com.dteam.pigeon.data.UserSettingRepository;
 import com.dteam.pigeon.model.UserSetting;
+import com.dteam.pigeon.model.codelist.Setting;
 import com.dteam.pigeon.model.pojo.security.User;
 import com.dteam.pigeon.service.UserService;
 import java.util.List;
@@ -20,6 +22,9 @@ public class SettingController {
     private UserService userService;
 
     @Autowired
+    private UserSettingRepository userSettingRepository;
+
+    @Autowired
     private SettingRepository settingRepository;
 
     @Autowired
@@ -27,20 +32,23 @@ public class SettingController {
 
     @GetMapping
     public List<UserSetting> getSettings() {
-        return settingRepository.findByUsername(user.getUsername());
+        return userSettingRepository.findByUsername(user.getUsername());
     }
 
     @PostMapping
     public void changeSetting(@RequestBody(required = true) UserSetting userSetting) {
-        List<UserSetting> settings = settingRepository.findByUsername(user.getUsername());
+        List<UserSetting> settings = userSettingRepository.findByUsername(user.getUsername());
         UserSetting chosenSetting = settings.stream().filter(s -> s.getSetting().getCode().equals(userSetting.getSetting().getCode())).findFirst().orElse(null);
         if (chosenSetting == null) {
             chosenSetting = userSetting;
+            // FIXME handle in case of invalid code sent
+            Setting setting = settingRepository.findByCode(userSetting.getSetting().getCode()).get();
+            chosenSetting.setSetting(setting);
         } else {
             chosenSetting.setValue(userSetting.getValue());
         }
 
-        settingRepository.save(chosenSetting);
+        userSettingRepository.save(chosenSetting);
     }
 
 }

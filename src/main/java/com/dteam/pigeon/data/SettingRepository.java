@@ -1,11 +1,11 @@
 package com.dteam.pigeon.data;
 
-import com.dteam.pigeon.model.UserSetting;
-import java.util.List;
+import com.dteam.pigeon.model.codelist.Setting;
+import java.util.Optional;
 import org.springframework.data.repository.CrudRepository;
 
-public interface SettingRepository extends CrudRepository<UserSetting, Long> {
+public interface SettingRepository extends CrudRepository<Setting, Long> {
 
-    List<UserSetting> findByUsername(String username);
+    Optional<Setting> findByCode(String code);
 
 }
