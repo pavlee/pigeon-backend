@@ -42,3 +42,4 @@ public class PushNotificationController {
         pushNotificationService.sendSamplePushNotification();
         return new ResponseEntity<>(new PushNotificationResponse(HttpStatus.OK.value(), "Notification has been sent."), HttpStatus.OK);
     }
+}

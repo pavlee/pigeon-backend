@@ -79,8 +79,7 @@ public class FCMService {
         AndroidConfig androidConfig = getAndroidConfig(request.getTopic());
         ApnsConfig apnsConfig = getApnsConfig(request.getTopic());
         return Message.builder()
-                .setApnsConfig(apnsConfig).setAndroidConfig(androidConfig).setNotification(
-                        new Notification.builder().setTitle(request.getTitle()).setBody(request.getMessage())).build();
+                .setApnsConfig(apnsConfig).setAndroidConfig(androidConfig).setNotification(Notification.builder().setTitle(request.getTitle()).setBody(request.getMessage()).build());
     }
 
 

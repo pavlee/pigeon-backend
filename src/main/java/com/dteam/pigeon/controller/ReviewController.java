@@ -52,7 +52,7 @@ public class ReviewController {
 	{
 		Sort sort = Sort.by(sortDirection, sortColumn);
 		Pageable pagination = PageRequest.of(page, pageSize, sort);
-		Page<Review> result = reviews.findByProfile(username, pagination);
+		Page<Review> result = reviews.findByUser(username, pagination);
 
 		Integer totalPages = result.getTotalPages();
 

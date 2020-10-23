@@ -1,7 +1,7 @@
 package com.dteam.pigeon.model;
 
+import com.dteam.pigeon.model.base.Profile;
 import java.util.Set;
-
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
@@ -13,8 +13,6 @@ import javax.persistence.OneToMany;
 import javax.persistence.OneToOne;
 import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
-
-import com.dteam.pigeon.model.base.Profile;
 
 @Entity
 @Table(schema = "main")
@@ -41,7 +39,7 @@ public class DelivererProfile extends Profile {
 
     private Integer numberOfVehicles;
 
-    @OneToMany(mappedBy = "profile", fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "deliverer", fetch = FetchType.LAZY)
     private Set<Review> reviews;
 
     @OneToMany(mappedBy = "deliverer", fetch = FetchType.LAZY, cascade = CascadeType.ALL)

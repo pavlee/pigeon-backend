@@ -43,7 +43,8 @@ public class JWTTokenParserConfig {
         String email = token.getEmail();
         String lastName = token.getFamilyName();
         String firstName = token.getGivenName();
-        String realmName = token.getIssuer();            
+        String realmName = token.getIssuer();
+
         Access resourceAccess = token.getResourceAccess(this.resourceName);
         Set<String> roles = resourceAccess.getRoles();
         
