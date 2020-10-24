@@ -13,8 +13,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
-import com.dteam.pigeon.data.BidRepository;
-import com.dteam.pigeon.data.DeliveryRepository;
+import com.dteam.pigeon.data.api.BidRepository;
+import com.dteam.pigeon.data.api.DeliveryRepository;
 import com.dteam.pigeon.model.Bid;
 import com.dteam.pigeon.model.Delivery;
 

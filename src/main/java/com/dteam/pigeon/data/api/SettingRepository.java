@@ -1,4 +1,4 @@
-package com.dteam.pigeon.data;
+package com.dteam.pigeon.data.api;
 
 import com.dteam.pigeon.model.codelist.Setting;
 import java.util.Optional;

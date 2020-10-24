@@ -28,7 +28,7 @@ public class UserSetting implements Serializable {
     private Setting setting;
     private String value;
 
-    private Long username;
+    private String username;
 
     public Long getId() {
         return id;
@@ -54,11 +54,11 @@ public class UserSetting implements Serializable {
         this.value = value;
     }
 
-    public Long getUsername() {
+    public String getUsername() {
         return username;
     }
 
-    public void setUsername(Long username) {
+    public void setUsername(String username) {
         this.username = username;
     }
 }

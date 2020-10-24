@@ -1,13 +1,14 @@
 package com.dteam.pigeon.controller;
 
-import com.dteam.pigeon.data.DelivererProfileRepository;
-import com.dteam.pigeon.data.ReviewRepository;
-import com.dteam.pigeon.data.UserProfileRepository;
+import com.dteam.pigeon.data.api.ReviewRepository;
+import com.dteam.pigeon.data.api.ReviewRepositoryCustom;
 import com.dteam.pigeon.dto.PageableDTO;
 import com.dteam.pigeon.model.DelivererProfile;
 import com.dteam.pigeon.model.Review;
 import com.dteam.pigeon.model.UserProfile;
+import com.dteam.pigeon.model.base.Profile;
 import com.dteam.pigeon.model.pojo.security.User;
+import com.dteam.pigeon.service.UserService;
 import java.util.Date;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -15,7 +16,6 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.domain.Sort.Direction;
-import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -24,20 +24,19 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.server.ResponseStatusException;
 
 @RestController
 @RequestMapping("reviews")
 public class ReviewController {
 
 	@Autowired
-	private ReviewRepository reviews;
-	
-	@Autowired
-	private DelivererProfileRepository deliverers;
+	private ReviewRepositoryCustom reviews;
 
 	@Autowired
-	private UserProfileRepository users;
+	private ReviewRepository reviewRepository;
+
+	@Autowired
+	private UserService userService;
 
 	@Autowired
 	private User user;
@@ -52,7 +51,7 @@ public class ReviewController {
 	{
 		Sort sort = Sort.by(sortDirection, sortColumn);
 		Pageable pagination = PageRequest.of(page, pageSize, sort);
-		Page<Review> result = reviews.findByUser(username, pagination);
+		Page<Review> result = reviews.findByUsername(username, pagination);
 
 		Integer totalPages = result.getTotalPages();
 
@@ -67,29 +66,25 @@ public class ReviewController {
 	
 	@PostMapping(path = "/{username}")
 	public void createReview(@RequestBody(required = true) Review review,
-							 @PathVariable("username") String username,
-							 @RequestParam(value = "account", defaultValue = "deliverer") String account) {
+							 @PathVariable("username") String username) {
 
-		if (account.equals("deliverer")) {
-			DelivererProfile profile = deliverers.findByUsername(username).stream().findFirst().orElse(null);
-			review.setDeliverer(profile);
-		} else if (account.equals("user")) {
-			UserProfile profile = users.findByUsername(username).stream().findFirst().orElse(null);
-			review.setUser(profile);
+		Profile profile = userService.getUser(username);
+		if (profile instanceof UserProfile) {
+			review.setUser((UserProfile) profile);
 		} else {
-			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid profile type. Possible types: [deliverer, user]", null);
+			review.setDeliverer((DelivererProfile) profile);
 		}
-		
+
 		Date now = new Date();
 		review.setCreatedDate(now);
 		review.setModifiedDate(now);
 		review.setPostedBy(user.getUsername());
-		reviews.save(review);
+		reviewRepository.save(review);
 	}
 	
 	@DeleteMapping(path = "/{id}")
 	public void deleteReview(@PathVariable("id") Long id) {
-		reviews.deleteById(id);
+		reviewRepository.deleteById(id);
 	}
 	
 }

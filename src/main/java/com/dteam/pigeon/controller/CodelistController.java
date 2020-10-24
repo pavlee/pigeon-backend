@@ -1,7 +1,7 @@
 package com.dteam.pigeon.controller;
 
-import com.dteam.pigeon.data.MunicipalityRepository;
-import com.dteam.pigeon.data.PlaceRepository;
+import com.dteam.pigeon.data.api.MunicipalityRepository;
+import com.dteam.pigeon.data.api.PlaceRepository;
 import com.dteam.pigeon.model.codelist.Municipality;
 import com.dteam.pigeon.model.codelist.Place;
 import java.util.ArrayList;

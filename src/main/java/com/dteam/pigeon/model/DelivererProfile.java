@@ -39,9 +39,6 @@ public class DelivererProfile extends Profile {
 
     private Integer numberOfVehicles;
 
-    @OneToMany(mappedBy = "deliverer", fetch = FetchType.LAZY)
-    private Set<Review> reviews;
-
     @OneToMany(mappedBy = "deliverer", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     private Set<Tariff> tariffs;
 
@@ -85,14 +82,6 @@ public class DelivererProfile extends Profile {
 
     public void setDescription(String description) {
         this.description = description;
-    }
-
-    public Set<Review> getReviews() {
-        return reviews;
-    }
-
-    public void setReviews(Set<Review> reviews) {
-        this.reviews = reviews;
     }
 
     public Set<Tariff> getTariffs() {

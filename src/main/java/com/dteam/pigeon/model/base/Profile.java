@@ -3,6 +3,7 @@ package com.dteam.pigeon.model.base;
 import com.dteam.pigeon.model.Address;
 import com.dteam.pigeon.model.Image;
 import com.dteam.pigeon.model.UserSetting;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Set;
 import javax.persistence.CascadeType;
@@ -43,7 +44,7 @@ public abstract class Profile extends Base {
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     protected Integer reviewCount;
 
-    @ManyToMany(fetch = FetchType.LAZY)
+    @ManyToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     protected Set<UserSetting> settings;
 
     @Transient
@@ -97,6 +98,7 @@ public abstract class Profile extends Base {
         this.reviewCount = reviewCount;
     }
 
+    @JsonIgnore
     public Set<UserSetting> getSettings() {
         return settings;
     }
@@ -113,6 +115,7 @@ public abstract class Profile extends Base {
         this.email = email;
     }
 
+    @JsonIgnore
     public String getPassword() {
         return password;
     }

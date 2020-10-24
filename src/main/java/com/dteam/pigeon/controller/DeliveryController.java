@@ -1,6 +1,6 @@
 package com.dteam.pigeon.controller;
 
-import com.dteam.pigeon.data.DeliveryRepository;
+import com.dteam.pigeon.data.api.DeliveryRepository;
 import com.dteam.pigeon.dto.PageableDTO;
 import com.dteam.pigeon.model.DelivererProfile;
 import com.dteam.pigeon.model.Delivery;

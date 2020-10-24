@@ -1,4 +1,4 @@
-package com.dteam.pigeon.data;
+package com.dteam.pigeon.data.api;
 
 import com.dteam.pigeon.model.codelist.Place;
 import java.util.List;

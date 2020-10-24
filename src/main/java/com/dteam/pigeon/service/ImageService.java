@@ -1,8 +1,8 @@
 package com.dteam.pigeon.service;
 
-import com.dteam.pigeon.data.DelivererProfileRepository;
-import com.dteam.pigeon.data.DeliveryRepository;
-import com.dteam.pigeon.data.UserProfileRepository;
+import com.dteam.pigeon.data.api.DelivererProfileRepository;
+import com.dteam.pigeon.data.api.DeliveryRepository;
+import com.dteam.pigeon.data.api.UserProfileRepository;
 import com.dteam.pigeon.model.DelivererProfile;
 import com.dteam.pigeon.model.Delivery;
 import com.dteam.pigeon.model.UserProfile;

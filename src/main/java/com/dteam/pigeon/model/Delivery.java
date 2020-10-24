@@ -122,14 +122,6 @@ public class Delivery extends Base {
         this.targetLocation = targetLocation;
     }
 
-    public WeightCategory getShipmentCategory() {
-        return weightCategory;
-    }
-
-    public void setShipmentCategory(WeightCategory weightCategory) {
-        this.weightCategory = weightCategory;
-    }
-
     public Long getViews() {
         return views;
     }
