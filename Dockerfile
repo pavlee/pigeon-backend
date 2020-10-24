@@ -11,7 +11,11 @@ RUN adduser pigeon \
 RUN mkdir /opt/pigeon/ \
 	&& mkdir /opt/pigeon/resources \ 
 	&& mkdir /opt/pigeon/resources/images \
-	&& mkdir /opt/pigeon/resources/thumbnails
+	&& mkdir /opt/pigeon/resources/images/profiles \
+	&& mkdir /opt/pigeon/resources/images/deliveries \
+	&& mkdir /opt/pigeon/resources/thumbnails\
+	&& mkdir /opt/pigeon/resources/thumbnails\profiles\
+	&& mkdir /opt/pigeon/resources/thumbnails\deliveries
 
 COPY target/pigeon-*.jar /opt/pigeon/pigeon.jar
 COPY /conf/test/application.properties /opt/pigeon/
