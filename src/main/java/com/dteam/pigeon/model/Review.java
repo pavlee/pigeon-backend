@@ -1,5 +1,6 @@
 package com.dteam.pigeon.model;
 
+import com.dteam.pigeon.model.base.Base;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
@@ -9,70 +10,77 @@ import javax.persistence.ManyToOne;
 import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
 
-import com.dteam.pigeon.model.base.Base;
-import com.dteam.pigeon.model.base.Profile;
-
 @Entity
 @Table(schema = "main")
 public class Review extends Base {
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 1L;
+    /**
+     *
+     */
+    private static final long serialVersionUID = 1L;
 
-	@Id
-	@GeneratedValue(generator = "review_gen", strategy = GenerationType.SEQUENCE)
-	@SequenceGenerator(name = "review_gen", sequenceName = "review_seq")
-	private Long id;
-	
-	@ManyToOne(fetch = FetchType.LAZY)
-	private DelivererProfile profile;
+    @Id
+    @GeneratedValue(generator = "review_gen", strategy = GenerationType.SEQUENCE)
+    @SequenceGenerator(name = "review_gen", sequenceName = "review_seq")
+    private Long id;
 
-	@ManyToOne
-	private UserProfile postedBy;
+    @ManyToOne(fetch = FetchType.LAZY)
+    private DelivererProfile deliverer;
 
-	private String review;
-	private Integer stars;
+    @ManyToOne(fetch = FetchType.LAZY)
+    private UserProfile user;
 
-	public Long getId() {
-		return id;
-	}
+    private String postedBy;
 
-	public void setId(Long id) {
-		this.id = id;
-	}
+    private String review;
+    private Integer stars;
 
-	public Profile getProfile() {
-		return profile;
-	}
+    public Long getId() {
+        return id;
+    }
 
-	public UserProfile getPostedBy() {
-		return postedBy;
-	}
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-	public void setPostedBy(UserProfile postedBy) {
-		this.postedBy = postedBy;
-	}
+    public DelivererProfile getDeliverer() {
+        return deliverer;
+    }
 
-	public String getReview() {
-		return review;
-	}
+    public void setDeliverer(DelivererProfile deliverer) {
+        this.deliverer = deliverer;
+    }
 
-	public void setReview(String review) {
-		this.review = review;
-	}
+    public UserProfile getUser() {
+        return user;
+    }
 
-	public Integer getStars() {
-		return stars;
-	}
+    public void setUser(UserProfile user) {
+        this.user = user;
+    }
 
-	public void setStars(Integer stars) {
-		this.stars = stars;
-	}
+    public String getPostedBy() {
+        return postedBy;
+    }
 
-	public void setProfile(DelivererProfile profile) {
-		this.profile = profile;
-	}
+    public void setPostedBy(String postedBy) {
+        this.postedBy = postedBy;
+    }
+
+    public String getReview() {
+        return review;
+    }
+
+    public void setReview(String review) {
+        this.review = review;
+    }
+
+    public Integer getStars() {
+        return stars;
+    }
+
+    public void setStars(Integer stars) {
+        this.stars = stars;
+    }
 
 }

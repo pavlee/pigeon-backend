@@ -26,7 +26,14 @@ public class KeycloakSecurityConfig extends KeycloakWebSecurityConfigurerAdapter
     protected void configure(HttpSecurity http) throws Exception {
         super.configure(http);
         http.authorizeRequests()
-                .antMatchers(HttpMethod.POST, "/deliveries/").hasRole(SecurityRole.USER.getName())
+                .antMatchers(HttpMethod.POST, "/deliveries/*").hasAnyRole(SecurityRole.USER.getName(), SecurityRole.DELIVERER.getName())
+                .antMatchers(HttpMethod.DELETE, "/deliveries/*").hasAnyRole(SecurityRole.USER.getName(), SecurityRole.DELIVERER.getName())
+                .antMatchers(HttpMethod.POST, "/reviews/*").hasAnyRole(SecurityRole.USER.getName(), SecurityRole.DELIVERER.getName())
+                .antMatchers(HttpMethod.DELETE, "/reviews/*").hasAnyRole(SecurityRole.USER.getName(), SecurityRole.DELIVERER.getName())
+                .antMatchers(HttpMethod.POST, "/images/*").hasAnyRole(SecurityRole.USER.getName(), SecurityRole.DELIVERER.getName())
+                .antMatchers(HttpMethod.DELETE, "/images/*").hasAnyRole(SecurityRole.USER.getName(), SecurityRole.DELIVERER.getName())
+                .antMatchers(HttpMethod.GET, "/settings").hasAnyRole(SecurityRole.USER.getName(), SecurityRole.DELIVERER.getName())
+                .antMatchers(HttpMethod.POST, "/settings").hasAnyRole(SecurityRole.USER.getName(), SecurityRole.DELIVERER.getName())
                 .anyRequest()
                 .permitAll();
         http.csrf().disable();

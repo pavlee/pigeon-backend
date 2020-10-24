@@ -1,11 +1,12 @@
 package com.dteam.pigeon.controller;
 
-import com.dteam.pigeon.data.DelivererProfileRepository;
-import com.dteam.pigeon.data.UserProfileRepository;
+import com.dteam.pigeon.data.api.DelivererProfileRepository;
+import com.dteam.pigeon.data.api.UserProfileRepository;
 import com.dteam.pigeon.model.DelivererProfile;
 import com.dteam.pigeon.model.UserProfile;
 import com.dteam.pigeon.model.base.Profile;
 import com.dteam.pigeon.service.KeycloakAdminClient;
+import com.dteam.pigeon.service.UserService;
 import java.util.Date;
 import org.keycloak.representations.idm.CredentialRepresentation;
 import org.keycloak.representations.idm.UserRepresentation;
@@ -32,18 +33,13 @@ public class ProfilesController {
     @Autowired
     private KeycloakAdminClient keycloak;
 
+    @Autowired
+    private UserService userService;
+
     @GetMapping
-    public Profile getDelivererProfile(
-            @RequestParam(value = "username") String username,
-            @RequestParam(value = "type") String type) {
-        if ("deliverer".equalsIgnoreCase(type)) {
-            return deliverers.findByUsername(username).stream().findFirst().orElse(null);
-        } else if ("user".equalsIgnoreCase(type)) {
-            return users.findByUsername(username).stream().findFirst().orElse(null);
-        } else {
-            // FIXME poruka se ne prikazuje u odgovoru
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid profile type. Possible types: [deliverer, user]", null);
-        }
+    public Profile getProfile(
+            @RequestParam(value = "username") String username) {
+        return userService.getUser(username);
     }
 
     /*

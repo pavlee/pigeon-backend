@@ -1,7 +1,9 @@
 package com.dteam.pigeon.model;
 
+import com.dteam.pigeon.model.base.Base;
+import com.dteam.pigeon.model.enums.TransportType;
+import com.dteam.pigeon.model.enums.WeightCategory;
 import java.math.BigDecimal;
-
 import javax.persistence.Entity;
 import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
@@ -11,10 +13,6 @@ import javax.persistence.Id;
 import javax.persistence.ManyToOne;
 import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
-
-import com.dteam.pigeon.model.base.Base;
-import com.dteam.pigeon.model.enums.TransportType;
-import com.dteam.pigeon.model.enums.WeightCategory;
 
 @Entity
 @Table(schema = "main")
@@ -26,8 +24,8 @@ public class Tariff extends Base {
 	private static final long serialVersionUID = 1L;
 
 	@Id
-	@GeneratedValue(generator = "bid_gen", strategy = GenerationType.SEQUENCE)
-	@SequenceGenerator(name = "bid_gen", sequenceName = "bid_seq")
+	@GeneratedValue(generator = "tariff_gen", strategy = GenerationType.SEQUENCE)
+	@SequenceGenerator(name = "tariff_gen", sequenceName = "tariff_seq")
 	private Long id;
 	
 	@ManyToOne

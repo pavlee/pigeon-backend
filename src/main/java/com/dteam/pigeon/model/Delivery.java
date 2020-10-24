@@ -26,191 +26,195 @@ import javax.persistence.Table;
 @Table(schema = "main")
 public class Delivery extends Base {
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 1L;
+    /**
+     *
+     */
+    private static final long serialVersionUID = 1L;
 
-	@Id
-	@GeneratedValue(generator = "delivery_gen", strategy = GenerationType.SEQUENCE)
-	@SequenceGenerator(name = "delivery_gen", sequenceName = "delivery_seq")
-	private Long id;
-	
-	@JsonProperty(access = JsonProperty.Access.READ_ONLY)
-	private boolean visible;
-	
-	@JsonProperty(access = JsonProperty.Access.READ_ONLY)
-	private boolean deleted;
+    @Id
+    @GeneratedValue(generator = "delivery_gen", strategy = GenerationType.SEQUENCE)
+    @SequenceGenerator(name = "delivery_gen", sequenceName = "delivery_seq")
+    private Long id;
 
-	private String title;
-	private String description;
-	
-	@ManyToOne
-	@JsonProperty(access = JsonProperty.Access.READ_ONLY)
-	private UserProfile profile;
-	
-	@OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
-	@JoinTable(name = "delivery_photo", schema = "main", 
-		joinColumns = @JoinColumn(name = "delivery_id"),
-		inverseJoinColumns = @JoinColumn(name = "photo_id"))
-	@JsonProperty(access = JsonProperty.Access.READ_ONLY)
-	private List<Image> photos = new ArrayList<>();
-	
-	@OneToOne(cascade = CascadeType.ALL)
-	private GMapsLocation location;
-	
-	@OneToOne(cascade = CascadeType.ALL)
-	private GMapsLocation targetLocation;
-	
-	@Enumerated(EnumType.STRING)
-	private WeightCategory weightCategory;
-	
-	private Long views;
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private boolean visible;
 
-	// hours should be for current day
-	private Integer startHour;
-	private Integer endHour;
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private boolean deleted;
 
-	// should be set from tariff or entered manually if custom - both options should exist
-	private BigDecimal price;
+    private String title;
+    private String description;
 
-	// should be set from tariff or entered manually if custom - both options should exist
-	private Integer weightFrom;
-	private Integer weightTo;
+    @ManyToOne
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private UserProfile user;
 
-	public Long getId() {
-		return id;
-	}
+    @ManyToOne
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private DelivererProfile deliverer;
 
-	public void setId(Long id) {
-		this.id = id;
-	}
+    @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    @JoinTable(name = "delivery_photo", schema = "main",
+            joinColumns = @JoinColumn(name = "delivery_id"),
+            inverseJoinColumns = @JoinColumn(name = "photo_id"))
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private List<Image> photos = new ArrayList<>();
 
-	public String getTitle() {
-		return title;
-	}
+    @OneToOne(cascade = CascadeType.ALL)
+    private GMapsLocation location;
 
-	public void setTitle(String title) {
-		this.title = title;
-	}
+    @OneToOne(cascade = CascadeType.ALL)
+    private GMapsLocation targetLocation;
 
-	public String getDescription() {
-		return description;
-	}
+    @Enumerated(EnumType.STRING)
+    private WeightCategory weightCategory;
 
-	public void setDescription(String description) {
-		this.description = description;
-	}
+    private Long views;
 
-	public UserProfile getProfile() {
-		return profile;
-	}
+    // hours should be for current day
+    private Integer startHour;
+    private Integer endHour;
 
-	public void setProfile(UserProfile profile) {
-		this.profile = profile;
-	}
+    // should be set from tariff or entered manually if custom - both options should exist
+    private BigDecimal price;
 
-	public GMapsLocation getLocation() {
-		return location;
-	}
+    // should be set from tariff or entered manually if custom - both options should exist
+    private Integer weightFrom;
+    private Integer weightTo;
 
-	public void setLocation(GMapsLocation location) {
-		this.location = location;
-	}
+    public Long getId() {
+        return id;
+    }
 
-	public GMapsLocation getTargetLocation() {
-		return targetLocation;
-	}
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-	public void setTargetLocation(GMapsLocation targetLocation) {
-		this.targetLocation = targetLocation;
-	}
+    public String getTitle() {
+        return title;
+    }
 
-	public WeightCategory getShipmentCategory() {
-		return weightCategory;
-	}
+    public void setTitle(String title) {
+        this.title = title;
+    }
 
-	public void setShipmentCategory(WeightCategory weightCategory) {
-		this.weightCategory = weightCategory;
-	}
+    public String getDescription() {
+        return description;
+    }
 
-	public Long getViews() {
-		return views;
-	}
+    public void setDescription(String description) {
+        this.description = description;
+    }
 
-	public void setViews(Long views) {
-		this.views = views;
-	}
+    public GMapsLocation getLocation() {
+        return location;
+    }
 
-	public List<Image> getPhotos() {
-		return photos;
-	}
+    public void setLocation(GMapsLocation location) {
+        this.location = location;
+    }
 
-	public void setPhotos(List<Image> photos) {
-		this.photos = photos;
-	}
+    public GMapsLocation getTargetLocation() {
+        return targetLocation;
+    }
 
-	public boolean isVisible() {
-		return visible;
-	}
+    public void setTargetLocation(GMapsLocation targetLocation) {
+        this.targetLocation = targetLocation;
+    }
 
-	public void setVisible(boolean visible) {
-		this.visible = visible;
-	}
+    public Long getViews() {
+        return views;
+    }
 
-	public boolean isDeleted() {
-		return deleted;
-	}
+    public void setViews(Long views) {
+        this.views = views;
+    }
 
-	public void setDeleted(boolean deleted) {
-		this.deleted = deleted;
-	}
+    public List<Image> getPhotos() {
+        return photos;
+    }
 
-	public WeightCategory getWeightCategory() {
-		return weightCategory;
-	}
+    public void setPhotos(List<Image> photos) {
+        this.photos = photos;
+    }
 
-	public void setWeightCategory(WeightCategory weightCategory) {
-		this.weightCategory = weightCategory;
-	}
+    public boolean isVisible() {
+        return visible;
+    }
 
-	public Integer getStartHour() {
-		return startHour;
-	}
+    public void setVisible(boolean visible) {
+        this.visible = visible;
+    }
 
-	public void setStartHour(Integer startHour) {
-		this.startHour = startHour;
-	}
+    public boolean isDeleted() {
+        return deleted;
+    }
 
-	public Integer getEndHour() {
-		return endHour;
-	}
+    public void setDeleted(boolean deleted) {
+        this.deleted = deleted;
+    }
 
-	public void setEndHour(Integer endHour) {
-		this.endHour = endHour;
-	}
+    public WeightCategory getWeightCategory() {
+        return weightCategory;
+    }
 
-	public BigDecimal getPrice() {
-		return price;
-	}
+    public void setWeightCategory(WeightCategory weightCategory) {
+        this.weightCategory = weightCategory;
+    }
 
-	public void setPrice(BigDecimal price) {
-		this.price = price;
-	}
+    public Integer getStartHour() {
+        return startHour;
+    }
 
-	public Integer getWeightFrom() {
-		return weightFrom;
-	}
+    public void setStartHour(Integer startHour) {
+        this.startHour = startHour;
+    }
 
-	public void setWeightFrom(Integer weightFrom) {
-		this.weightFrom = weightFrom;
-	}
+    public Integer getEndHour() {
+        return endHour;
+    }
 
-	public Integer getWeightTo() {
-		return weightTo;
-	}
+    public void setEndHour(Integer endHour) {
+        this.endHour = endHour;
+    }
 
-	public void setWeightTo(Integer weightTo) {
-		this.weightTo = weightTo;
-	}
+    public BigDecimal getPrice() {
+        return price;
+    }
+
+    public void setPrice(BigDecimal price) {
+        this.price = price;
+    }
+
+    public Integer getWeightFrom() {
+        return weightFrom;
+    }
+
+    public void setWeightFrom(Integer weightFrom) {
+        this.weightFrom = weightFrom;
+    }
+
+    public Integer getWeightTo() {
+        return weightTo;
+    }
+
+    public void setWeightTo(Integer weightTo) {
+        this.weightTo = weightTo;
+    }
+
+    public UserProfile getUser() {
+        return user;
+    }
+
+    public void setUser(UserProfile user) {
+        this.user = user;
+    }
+
+    public DelivererProfile getDeliverer() {
+        return deliverer;
+    }
+
+    public void setDeliverer(DelivererProfile deliverer) {
+        this.deliverer = deliverer;
+    }
 }

@@ -1,4 +1,4 @@
-package com.dteam.pigeon.data;
+package com.dteam.pigeon.data.api;
 
 import java.util.Optional;
 

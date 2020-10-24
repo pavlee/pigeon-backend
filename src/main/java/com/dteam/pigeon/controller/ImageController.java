@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
-import com.dteam.pigeon.data.ImageRepository;
+import com.dteam.pigeon.data.api.ImageRepository;
 import com.dteam.pigeon.service.ImageService;
 
 @RestController
@@ -35,6 +35,19 @@ public class ImageController {
 			imageService.saveDeliveryPhoto(deliveryId, file, main);
 			return ResponseEntity.status(HttpStatus.CREATED).build();
 		} catch (IOException e) {
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+		}
+	}
+
+	@PostMapping("/user/{username}")
+	public ResponseEntity uploadProfilePhoto(@PathVariable("username") String username,
+									  @RequestParam("file") MultipartFile file) {
+
+		try {
+			imageService.saveProfilePhoto(username, file);
+			return ResponseEntity.status(HttpStatus.CREATED).build();
+		} catch (IOException e) {
+			e.printStackTrace();
 			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
 		}
 	}
