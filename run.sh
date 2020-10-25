@@ -16,7 +16,6 @@ if [[ "$(docker inspect custom-postgres:latest 2> /dev/null)" == "[]" || $build_
 fi
 
 if [[ "$(docker inspect pigeon-rest:latest > /dev/null 2>&1)" == "[]" || $build_images == 1 ]]; then
-  echo "jajajajajaja"
   mvn clean package
   docker build -t pigeon-rest .
 fi
