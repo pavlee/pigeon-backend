@@ -24,6 +24,7 @@ import java.util.stream.Collectors
 import javax.annotation.PostConstruct
 import javax.ws.rs.NotFoundException
 import javax.ws.rs.core.Response
+import kotlin.jvm.Throws
 
 @Service
 class KeycloakAdminClient(private val keycloakService: KeycloakService,

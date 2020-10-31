@@ -12,7 +12,7 @@ import org.springframework.transaction.annotation.Transactional
 
 @Service
 @Transactional
-open class UserService(private val userRepository: UserProfileRepository,
+open class UserService constructor(private val userRepository: UserProfileRepository,
                   private val delivererRepository: DelivererProfileRepository) {
 
     fun getUser(username: String?): Profile {

@@ -7,7 +7,6 @@ import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.*
 import org.springframework.web.multipart.MultipartFile
-import java.io.IOException
 
 @RestController
 @RequestMapping("images")
@@ -22,24 +21,14 @@ class ImageController {
     fun createImage(@PathVariable("deliveryId") deliveryId: Long,
                     @RequestParam("file") file: MultipartFile,
                     @RequestParam(defaultValue = "false") main: Boolean): ResponseEntity<*> {
-        return try {
-            imageService.saveDeliveryPhoto(deliveryId, file, main)
-            ResponseEntity.status(HttpStatus.CREATED).build<Any>()
-        } catch (e: IOException) {
-            ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build<Any>()
-        }
+        imageService.saveDeliveryPhoto(deliveryId, file, main)
+        return ResponseEntity.status(HttpStatus.CREATED).build<Any>()
     }
 
     @PostMapping("/user/{username}")
-    fun uploadProfilePhoto(@PathVariable("username") username: String,
-                           @RequestParam("file") file: MultipartFile): ResponseEntity<*> {
-        return try {
-            imageService.saveProfilePhoto(username, file)
-            ResponseEntity.status(HttpStatus.CREATED).build<Any>()
-        } catch (e: IOException) {
-            e.printStackTrace()
-            ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build<Any>()
-        }
+    fun uploadProfilePhoto(@PathVariable("username") username: String, @RequestParam("file") file: MultipartFile): ResponseEntity<*> {
+        imageService.saveProfilePhoto(username, file)
+        return ResponseEntity.status(HttpStatus.CREATED).build<Any>()
     }
 
     @DeleteMapping(path = ["/{id}"])

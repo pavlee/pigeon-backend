@@ -7,6 +7,7 @@ import com.dteam.pigeon.model.Delivery
 import com.dteam.pigeon.model.UserProfile
 import com.dteam.pigeon.model.pojo.security.User
 import com.dteam.pigeon.service.UserService
+import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.data.domain.PageRequest
 import org.springframework.data.domain.Pageable
 import org.springframework.data.domain.Sort
@@ -15,9 +16,9 @@ import java.util.*
 
 @RestController
 @RequestMapping("deliveries")
-open class DeliveryController(private val deliveries: DeliveryRepository,
-                         private val user: User,
-                         private val userService: UserService) {
+open class DeliveryController @Autowired constructor(private val deliveries: DeliveryRepository,
+                                                     private val user: User,
+                                                     private val userService: UserService) {
 
     @GetMapping
     fun getDeliveries(
