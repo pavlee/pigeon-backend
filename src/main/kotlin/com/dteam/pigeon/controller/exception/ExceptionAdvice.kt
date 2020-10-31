@@ -9,8 +9,10 @@ import org.springframework.web.bind.MethodArgumentNotValidException
 import org.springframework.web.bind.annotation.ExceptionHandler
 import org.springframework.web.bind.annotation.ResponseStatus
 import org.springframework.web.bind.annotation.RestControllerAdvice
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException
 import java.io.IOException
 import java.util.function.Consumer
+
 
 @RestControllerAdvice
 class ExceptionAdvice {
@@ -27,6 +29,13 @@ class ExceptionAdvice {
             val subError: ApiSubError = ApiValidationError(fieldName, rejectedValue, errorMessage)
             error.subErrors.add(subError)
         })
+        return error
+    }
+
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    @ExceptionHandler(MethodArgumentTypeMismatchException::class)
+    fun handleMethodArgumentTypeMismatch(ex: MethodArgumentTypeMismatchException): ApiError {
+        var error: ApiError = ApiError(HttpStatus.BAD_REQUEST, "Parameter type mismatch error", ex)
         return error
     }
 
