@@ -1,8 +1,11 @@
 image: docker:19.03.8
 
+services:
+  - docker:19.03.8-dind
+
 stages:
-  - compile
   - build
+  - package
 
 variables:
   # Use TLS https://docs.gitlab.com/ee/ci/docker/using_docker_build.html#tls-enabled
@@ -20,16 +23,15 @@ cache:
 
 mvn-package:
   image: maven:3.6.3-jdk-11
-  stage: compile
+  stage: build
   script:
-    - 'mvn $MAVEN_CLI_OPTS package'
+    - mvn package
   artifacts:
     paths:
-      - target/surefire-reports/*
       - target/*.jar
 
 build:
-  stage: build
+  stage: package
   services:
     - docker:19.03.8-dind
   script:
