@@ -3,6 +3,10 @@ image: docker:19.03.8
 services:
   - docker:19.03.8-dind
 
+stages:
+  - compile
+  - build
+
 variables:
   # Use TLS https://docs.gitlab.com/ee/ci/docker/using_docker_build.html#tls-enabled
   DOCKER_HOST: tcp://docker:2376
@@ -11,6 +15,21 @@ variables:
 
 before_script:
   - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+
+# Cache downloaded dependencies and plugins between builds.
+cache:
+  paths:
+    - /root/.m2/repository/
+
+mvn-package:
+  image: maven:3.6.3-jdk-11
+  stage: compile
+  script:
+    - 'mvn $MAVEN_CLI_OPTS package'
+  artifacts:
+    paths:
+      - target/surefire-reports/*
+      - target/*.jar
 
 build:
   stage: build
