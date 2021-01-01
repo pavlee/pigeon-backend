@@ -4,25 +4,21 @@ stages:
   - build
   - package
 
-variables:
-  DOCKER_TLS_CERTDIR: "/certs"
-  DOCKER_DRIVER: overlay
-
-before_script:
-  - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
-
-# Cache downloaded dependencies and plugins between builds.
 cache:
   paths:
     - /root/.m2/repository/
 
 mvn-package:
+  image: maven:3.6.3-jdk-11
   stage: build
   script:
     - mvn package
   artifacts:
     paths:
       - target/*.jar
+
+before_script:
+  - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
 
 build:
   stage: package
