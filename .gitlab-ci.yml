@@ -17,7 +17,6 @@ cache:
     - /root/.m2/repository/
 
 mvn-package:
-  image: maven:3.6.3-jdk-11
   stage: build
   script:
     - mvn package
