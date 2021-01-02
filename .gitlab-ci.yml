@@ -36,10 +36,10 @@ deploy_dev:
   only:
     - dev
   script:
-    - echo $ID_RSA
-    - chmod 700 $ID_RSA
     - apk update && apk add openssh-client
-    - ssh -i $ID_RSA -i $ID_RSA_PUB -o StrictHostKeyChecking=no $SERVER_USER@$SERVER_IP "docker login -u gitlab-ci-token -p $CI_BUILD_TOKEN $CI_REGISTRY"
-    - ssh -i $ID_RSA -i $ID_RSA_PUB -o StrictHostKeyChecking=no $SERVER_USER@$SERVER_IP "docker pull $CI_REGISTRY_IMAGE:latest"
-    - ssh -i $ID_RSA -i $ID_RSA_PUB -o StrictHostKeyChecking=no $SERVER_USER@$SERVER_IP "docker-compose rm -s -f pigeon-rest"
-    - ssh -i $ID_RSA -i $ID_RSA_PUB -o StrictHostKeyChecking=no $SERVER_USER@$SERVER_IP "docker-compose up -d pigeon-rest"
+    - cd /root/
+    - mkdir .ssh && chmod 700 .ssh && echo $ID_RSA > .ssh/id_rsa && chmod 600 .ssh/id_rsa && echo $ID_RSA_PUB > .ssh/id_rsa.pub && chmod 600 .ssh/id_rsa.pub
+    - ssh -o StrictHostKeyChecking=no $SERVER_USER@$SERVER_IP "docker login -u gitlab-ci-token -p $CI_BUILD_TOKEN $CI_REGISTRY"
+    - ssh -o StrictHostKeyChecking=no $SERVER_USER@$SERVER_IP "docker pull $CI_REGISTRY_IMAGE:latest"
+    - ssh -o StrictHostKeyChecking=no $SERVER_USER@$SERVER_IP "docker-compose rm -s -f pigeon-rest"
+    - ssh -o StrictHostKeyChecking=no $SERVER_USER@$SERVER_IP "docker-compose up -d pigeon-rest"
