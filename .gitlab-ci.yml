@@ -32,6 +32,7 @@ deploy_dev:
     - deployment
   environment:
     name: Dev
+    url: $SERVER_IP
   only:
     - dev
   script:
