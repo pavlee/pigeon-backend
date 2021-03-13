@@ -35,6 +35,7 @@ public class ImageController {
 			imageService.saveDeliveryPhoto(deliveryId, file, main);
 			return ResponseEntity.status(HttpStatus.CREATED).build();
 		} catch (IOException e) {
+			e.printStackTrace();
 			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
 		}
 	}

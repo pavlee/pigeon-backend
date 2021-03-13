@@ -17,7 +17,7 @@ RUN mkdir /opt/pigeon/ \
 	&& mkdir /opt/pigeon/resources/thumbnails\profiles\
 	&& mkdir /opt/pigeon/resources/thumbnails\deliveries
 
-COPY target/pigeon-*.jar /opt/pigeon/pigeon.jar
+COPY target/pigeon-0.0.1-SNAPSHOT.jar /opt/pigeon/pigeon.jar
 COPY /conf/test/application.properties /opt/pigeon/
 WORKDIR /opt/pigeon/
 RUN chmod 555 pigeon.jar

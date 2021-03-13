@@ -58,7 +58,7 @@ public class KeycloakAdminClient {
         if (keycloak == null) {
             throw new KCServerConnexionException("Realm Resource ...");
         }
-        log.info("Realm : " + keycloak.realms().realm("demo").toString());
+        log.info("Realm : " + keycloak.realms().realm(realm).toString());
         realmResource = keycloak.realm(this.realm);
         return realmResource;
     }
@@ -82,7 +82,7 @@ public class KeycloakAdminClient {
      * @return the correspondent UserRepresentation or a new empty one as fallback
      */
     public UserRepresentation findUserByUUID(String uuid) {
-        Optional<UserResource> userResource = Optional.of(usersResource.get(uuid));
+        Optional<UserResource> userResource = Optional.of(getUsersResource().get(uuid));
         /**
          *  Todo : Enhance Exception handling with fallback
          */
