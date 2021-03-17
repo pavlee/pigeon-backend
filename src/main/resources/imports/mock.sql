@@ -1,8 +1,8 @@
 set schema 'main';
 
 -- MISC
-INSERT INTO main.gmaps_location (id, latitude, longitude, place) VALUES (1, 1289312371289318.00, 2392203203902390.00, 'Orahovo');
-INSERT INTO main.gmaps_location (id, latitude, longitude, place) VALUES (2, 1289312371289318.00, 2392203203902390.00, 'Podgorica');
+INSERT INTO main.gmaps_location (id, latitude, longitude, place, address) VALUES (1, 1289312371289318.00, 2392203203902390.00, 'Orahovo', 'Brace Rajt 28');
+INSERT INTO main.gmaps_location (id, latitude, longitude, place, address) VALUES (2, 1289312371289318.00, 2392203203902390.00, 'Podgorica', 'Spasoja Raspopovica 29');
 select setval('main.gmaps_location_seq', 2);
 
 INSERT INTO main.address (id, created_date, modified_date, address, place_id) VALUES (1, null, null, 'Adresa iz slobodnog polja', 1);
