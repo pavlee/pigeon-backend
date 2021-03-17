@@ -25,6 +25,7 @@ public class GMapsLocation implements Serializable {
 	private Long id;
 
 	private String place;
+	private String address;
 	private BigDecimal latitude;
 	private BigDecimal longitude;
 
@@ -60,4 +61,11 @@ public class GMapsLocation implements Serializable {
 		this.place = place;
 	}
 
+	public String getAddress() {
+		return address;
+	}
+
+	public void setAddress(String address) {
+		this.address = address;
+	}
 }
