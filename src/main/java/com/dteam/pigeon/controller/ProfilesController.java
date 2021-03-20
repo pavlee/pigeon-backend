@@ -2,16 +2,25 @@ package com.dteam.pigeon.controller;
 
 import com.dteam.pigeon.data.api.DelivererProfileRepository;
 import com.dteam.pigeon.data.api.UserProfileRepository;
+import com.dteam.pigeon.dto.PageableDTO;
 import com.dteam.pigeon.model.DelivererProfile;
+import com.dteam.pigeon.model.Review;
 import com.dteam.pigeon.model.UserProfile;
 import com.dteam.pigeon.model.base.Profile;
 import com.dteam.pigeon.service.KeycloakAdminClient;
 import com.dteam.pigeon.service.UserService;
 import java.util.Date;
+import java.util.List;
+
 import org.keycloak.representations.idm.CredentialRepresentation;
 import org.keycloak.representations.idm.UserRepresentation;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.task.DelegatingSecurityContextAsyncTaskExecutor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -40,6 +49,33 @@ public class ProfilesController {
     public Profile getProfile(
             @RequestParam(value = "username") String username) {
         return userService.getUser(username);
+    }
+
+    @GetMapping("/list")
+    public PageableDTO getProfiles(@RequestParam(value = "page", defaultValue = "0") Integer page,
+        @RequestParam(value = "pageSize", defaultValue = "12") Integer pageSize,
+        @RequestParam(value = "sortColumn", defaultValue = "rating") String sortColumn,
+        @RequestParam(value = "sortDirection", defaultValue = "DESC") Sort.Direction sortDirection,
+        @RequestParam(value = "deliverers", defaultValue = "true") boolean delivererProfiles) {
+
+        Sort sort = Sort.by(sortDirection, sortColumn);
+        Pageable pagination = PageRequest.of(page, pageSize, sort);
+        Page<?> result = null;
+
+        if (delivererProfiles)
+            result = deliverers.findAll(pagination);
+        else
+            result = users.findAll(pagination);
+
+        Integer totalPages = result.getTotalPages();
+
+        PageableDTO pageable = new PageableDTO();
+        pageable.setPage(page);
+        pageable.setPageSize(pageSize);
+        pageable.setTotalPages(totalPages);
+        pageable.setList(result.getContent());
+
+        return pageable;
     }
 
     /*
