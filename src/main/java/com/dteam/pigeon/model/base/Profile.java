@@ -5,7 +5,8 @@ import com.dteam.pigeon.model.Image;
 import com.dteam.pigeon.model.UserSetting;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import java.util.Set;
+import com.fasterxml.jackson.annotation.JsonSetter;
+
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.FetchType;
@@ -13,6 +14,7 @@ import javax.persistence.ManyToMany;
 import javax.persistence.MappedSuperclass;
 import javax.persistence.OneToOne;
 import javax.persistence.Transient;
+import java.util.Set;
 
 @MappedSuperclass
 public abstract class Profile extends Base {
@@ -120,6 +122,7 @@ public abstract class Profile extends Base {
         return password;
     }
 
+    @JsonSetter
     public void setPassword(String password) {
         this.password = password;
     }

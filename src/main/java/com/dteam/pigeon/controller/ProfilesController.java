@@ -96,6 +96,7 @@ public class ProfilesController {
         CredentialRepresentation credential = new CredentialRepresentation();
         // user field Password is transient, and should be available only when updating password or creating a new user
         credential.setValue(profile.getPassword());
+        credential.setType("password");
 
         try {
             keycloak.addUserWithCredentials(keycloakUser, credential);
