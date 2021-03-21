@@ -52,7 +52,7 @@ services:
     volumes:
       - type: bind
         source: ${RESOURCE_DIR}
-        target: /opt/pigeon/resources
+        target: ${RESOURCE_DIR}
     ports:
       - 8081:8081
     environment:
