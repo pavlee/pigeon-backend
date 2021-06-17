@@ -3,9 +3,7 @@ package com.dteam.pigeon.model;
 import com.dteam.pigeon.model.base.Base;
 import com.dteam.pigeon.model.enums.WeightCategory;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.List;
+
 import javax.persistence.CascadeType;
 import javax.persistence.Entity;
 import javax.persistence.EnumType;
@@ -21,6 +19,10 @@ import javax.persistence.OneToMany;
 import javax.persistence.OneToOne;
 import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
 
 @Entity
 @Table(schema = "main")
@@ -60,6 +62,12 @@ public class Delivery extends Base {
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private List<Image> photos = new ArrayList<>();
 
+    @OneToOne
+    private Review userReview;
+
+    @OneToOne
+    private Review delivererReview;
+
     @OneToOne(cascade = CascadeType.ALL)
     private GMapsLocation location;
 
@@ -71,16 +79,11 @@ public class Delivery extends Base {
 
     private Long views;
 
-    // hours should be for current day
-    private Integer startHour;
-    private Integer endHour;
+    private Date timeStarted;
+    private Date timeConfirmed;
 
-    // should be set from tariff or entered manually if custom - both options should exist
     private BigDecimal price;
-
-    // should be set from tariff or entered manually if custom - both options should exist
-    private Integer weightFrom;
-    private Integer weightTo;
+    private Integer weight;
 
     public Long getId() {
         return id;
@@ -162,20 +165,20 @@ public class Delivery extends Base {
         this.weightCategory = weightCategory;
     }
 
-    public Integer getStartHour() {
-        return startHour;
+    public Date getTimeStarted() {
+        return timeStarted;
     }
 
-    public void setStartHour(Integer startHour) {
-        this.startHour = startHour;
+    public void setTimeStarted(Date timeStarted) {
+        this.timeStarted = timeStarted;
     }
 
-    public Integer getEndHour() {
-        return endHour;
+    public Date getTimeConfirmed() {
+        return timeConfirmed;
     }
 
-    public void setEndHour(Integer endHour) {
-        this.endHour = endHour;
+    public void setTimeConfirmed(Date timeConfirmed) {
+        this.timeConfirmed = timeConfirmed;
     }
 
     public BigDecimal getPrice() {
@@ -186,20 +189,12 @@ public class Delivery extends Base {
         this.price = price;
     }
 
-    public Integer getWeightFrom() {
-        return weightFrom;
+    public Integer getWeight() {
+        return weight;
     }
 
-    public void setWeightFrom(Integer weightFrom) {
-        this.weightFrom = weightFrom;
-    }
-
-    public Integer getWeightTo() {
-        return weightTo;
-    }
-
-    public void setWeightTo(Integer weightTo) {
-        this.weightTo = weightTo;
+    public void setWeight(Integer weight) {
+        this.weight = weight;
     }
 
     public UserProfile getUser() {

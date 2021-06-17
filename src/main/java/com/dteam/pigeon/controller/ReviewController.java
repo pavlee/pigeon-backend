@@ -1,15 +1,12 @@
 package com.dteam.pigeon.controller;
 
+import com.dteam.pigeon.data.api.DeliveryRepository;
 import com.dteam.pigeon.data.api.ReviewRepository;
 import com.dteam.pigeon.data.api.ReviewRepositoryCustom;
 import com.dteam.pigeon.dto.PageableDTO;
-import com.dteam.pigeon.model.DelivererProfile;
+import com.dteam.pigeon.model.Delivery;
 import com.dteam.pigeon.model.Review;
-import com.dteam.pigeon.model.UserProfile;
-import com.dteam.pigeon.model.base.Profile;
 import com.dteam.pigeon.model.pojo.security.User;
-import com.dteam.pigeon.service.UserService;
-import java.util.Date;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -25,6 +22,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.Date;
+
 @RestController
 @RequestMapping("reviews")
 public class ReviewController {
@@ -36,7 +35,7 @@ public class ReviewController {
 	private ReviewRepository reviewRepository;
 
 	@Autowired
-	private UserService userService;
+	private DeliveryRepository deliveryRepository;
 
 	@Autowired
 	private User user;
@@ -64,22 +63,19 @@ public class ReviewController {
 		return pageable;
 	}
 	
-	@PostMapping(path = "/{username}")
+	@PostMapping(path = "/{deliveryId}")
 	public void createReview(@RequestBody(required = true) Review review,
-							 @PathVariable("username") String username) {
-
-		Profile profile = userService.getUser(username);
-		if (profile instanceof UserProfile) {
-			review.setUser((UserProfile) profile);
+							 @PathVariable("deliveryId") Long deliveryId) {
+		Delivery delivery = deliveryRepository.findById(deliveryId).orElse(null);
+		if (delivery != null) {
+			Date now = new Date();
+			review.setCreatedDate(now);
+			review.setModifiedDate(now);
+			review.setPostedBy(user.getUsername());
+			reviewRepository.save(review);
 		} else {
-			review.setDeliverer((DelivererProfile) profile);
+			// TODO add and return an API error message
 		}
-
-		Date now = new Date();
-		review.setCreatedDate(now);
-		review.setModifiedDate(now);
-		review.setPostedBy(user.getUsername());
-		reviewRepository.save(review);
 	}
 	
 	@DeleteMapping(path = "/{id}")

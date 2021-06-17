@@ -1,8 +1,9 @@
 package com.dteam.pigeon.dto;
 
+import java.io.Serializable;
 import java.util.List;
 
-public class PageableDTO {
+public class PageableDTO implements Serializable {
 
 	private Integer page;
 	private Integer pageSize;

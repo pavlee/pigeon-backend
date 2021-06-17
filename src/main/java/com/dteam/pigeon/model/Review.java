@@ -1,12 +1,11 @@
 package com.dteam.pigeon.model;
 
 import com.dteam.pigeon.model.base.Base;
+
 import javax.persistence.Entity;
-import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
-import javax.persistence.ManyToOne;
 import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
 
@@ -24,16 +23,12 @@ public class Review extends Base {
     @SequenceGenerator(name = "review_gen", sequenceName = "review_seq")
     private Long id;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    private DelivererProfile deliverer;
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    private UserProfile user;
-
+    private Long deliveryId;
+    private Long userId;
     private String postedBy;
-
     private String review;
     private Integer stars;
+    private String reviewType;
 
     public Long getId() {
         return id;
@@ -43,20 +38,12 @@ public class Review extends Base {
         this.id = id;
     }
 
-    public DelivererProfile getDeliverer() {
-        return deliverer;
+    public Long getUserId() {
+        return userId;
     }
 
-    public void setDeliverer(DelivererProfile deliverer) {
-        this.deliverer = deliverer;
-    }
-
-    public UserProfile getUser() {
-        return user;
-    }
-
-    public void setUser(UserProfile user) {
-        this.user = user;
+    public void setUserId(Long userId) {
+        this.userId = userId;
     }
 
     public String getPostedBy() {
@@ -83,4 +70,19 @@ public class Review extends Base {
         this.stars = stars;
     }
 
+    public Long getDeliveryId() {
+        return deliveryId;
+    }
+
+    public void setDeliveryId(Long deliveryId) {
+        this.deliveryId = deliveryId;
+    }
+
+    public String getReviewType() {
+        return reviewType;
+    }
+
+    public void setReviewType(String reviewType) {
+        this.reviewType = reviewType;
+    }
 }

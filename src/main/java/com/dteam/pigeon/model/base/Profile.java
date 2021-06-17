@@ -50,6 +50,7 @@ public abstract class Profile extends Base {
     protected Set<UserSetting> settings;
 
     @Transient
+    // this is only sent once on creation of the profile
     protected String password;
 
     public String getName() {
