@@ -32,8 +32,8 @@ public class UserProfile extends Profile {
 	@SequenceGenerator(name = "user_profile_gen", sequenceName = "user_profile_seq")
 	private Long id;
 
-	public UserProfile(Long id, String name, String lastName, String username, String email, Image photo, Address address, String phoneNumber, Double rating, Integer reviewCount) {
-		super(name, lastName, username, email, photo, address, phoneNumber, rating, reviewCount);
+	public UserProfile(Long id, String name, String lastName, String username, String email, Image photo, Address address, String phoneNumber) {
+		super(name, lastName, username, email, photo, address, phoneNumber);
 		this.id = id;
 	}
 

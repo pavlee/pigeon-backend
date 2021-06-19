@@ -1,6 +1,7 @@
 package com.dteam.pigeon.model;
 
 import com.dteam.pigeon.model.base.Base;
+import com.dteam.pigeon.model.enums.DeliveryStatus;
 import com.dteam.pigeon.model.enums.WeightCategory;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -77,6 +78,9 @@ public class Delivery extends Base {
 
     @Enumerated(EnumType.STRING)
     private WeightCategory weightCategory;
+
+    @Enumerated(EnumType.STRING)
+    private DeliveryStatus status;
 
     private Long views;
 

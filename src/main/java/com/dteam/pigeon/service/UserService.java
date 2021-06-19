@@ -29,6 +29,14 @@ public class UserService {
 		return profile;
 	}
 
+	public UserProfile getUserProfile(User user) {
+		return (UserProfile) getUser(user);
+	}
+
+	public DelivererProfile getDelivererProfile(User user) {
+		return (DelivererProfile) getUser(user);
+	}
+
 	public Profile getUser(User user) {
 		Profile profile = null;
 		if (user.getRealmRoles().contains(SecurityRole.USER.getName())) {

@@ -3,14 +3,11 @@ package com.dteam.pigeon.model.base;
 import com.dteam.pigeon.model.Address;
 import com.dteam.pigeon.model.Image;
 import com.dteam.pigeon.model.UserSetting;
-import com.dteam.pigeon.model.enums.ProfileType;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
-import javax.persistence.EnumType;
-import javax.persistence.Enumerated;
 import javax.persistence.FetchType;
 import javax.persistence.ManyToMany;
 import javax.persistence.MappedSuperclass;
@@ -53,7 +50,7 @@ public abstract class Profile extends Base {
     @ManyToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     protected Set<UserSetting> settings;
 
-    public Profile(String name, String lastName, String username, String email, Image photo, Address address, String phoneNumber, Double rating, Integer reviewCount) {
+    public Profile(String name, String lastName, String username, String email, Image photo, Address address, String phoneNumber) {
         this.name = name;
         this.lastName = lastName;
         this.username = username;
@@ -61,7 +58,5 @@ public abstract class Profile extends Base {
         this.photo = photo;
         this.address = address;
         this.phoneNumber = phoneNumber;
-        this.rating = rating;
-        this.reviewCount = reviewCount;
     }
 }

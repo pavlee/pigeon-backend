@@ -1,17 +1,13 @@
 package com.dteam.pigeon.controller;
 
-import com.dteam.pigeon.data.api.DeliveryRepository;
 import com.dteam.pigeon.data.api.ReviewRepository;
-import com.dteam.pigeon.data.api.ReviewRepositoryCustom;
 import com.dteam.pigeon.dto.PageableDTO;
-import com.dteam.pigeon.model.Delivery;
+import com.dteam.pigeon.dto.ReviewDTO;
+import com.dteam.pigeon.dto.converters.ReviewConverter;
 import com.dteam.pigeon.model.Review;
-import com.dteam.pigeon.model.pojo.security.User;
+import com.dteam.pigeon.service.ReviewService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
 import org.springframework.data.domain.Sort.Direction;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -22,60 +18,76 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.Date;
+import java.util.List;
 
 @RestController
 @RequestMapping("reviews")
 public class ReviewController {
 
 	@Autowired
-	private ReviewRepositoryCustom reviews;
-
-	@Autowired
 	private ReviewRepository reviewRepository;
 
 	@Autowired
-	private DeliveryRepository deliveryRepository;
+	private ReviewService reviewService;
 
-	@Autowired
-	private User user;
-
-	@GetMapping
-	public PageableDTO getReviews(
+	@GetMapping("/user/{userId}")
+	public PageableDTO getReviewsByUser(
 			@RequestParam(value = "page", defaultValue = "0") Integer page,
 			@RequestParam(value = "pageSize", defaultValue = "12") Integer pageSize,
 			@RequestParam(value = "sortColumn", defaultValue = "createdDate") String sortColumn,
 			@RequestParam(value = "sortDirection", defaultValue = "DESC") Direction sortDirection,
-			@RequestParam(value = "username", required = true) String username)
+			@PathVariable("userId") Long userId)
 	{
-		Sort sort = Sort.by(sortDirection, sortColumn);
-		Pageable pagination = PageRequest.of(page, pageSize, sort);
-		Page<Review> result = reviews.findByUsername(username, pagination);
+		Page<Review> result = reviewService.listReviewsByUserId(userId, page, pageSize, sortColumn, sortDirection);
+		List<ReviewDTO> dtos = ReviewConverter.toDTOs(result.getContent());
 
 		Integer totalPages = result.getTotalPages();
 
-		PageableDTO pageable = new PageableDTO();
-		pageable.setPage(page);
-		pageable.setPageSize(pageSize);
-		pageable.setTotalPages(totalPages);
-		pageable.setList(result.getContent());
+		PageableDTO pageable = PageableDTO.builder()
+				.page(page)
+				.pageSize(pageSize)
+				.totalPages(totalPages)
+				.list(dtos)
+				.build();
 
 		return pageable;
 	}
-	
+
+	@GetMapping("/poster/{userId}")
+	public PageableDTO getReviewsByPoster(
+			@RequestParam(value = "page", defaultValue = "0") Integer page,
+			@RequestParam(value = "pageSize", defaultValue = "12") Integer pageSize,
+			@RequestParam(value = "sortColumn", defaultValue = "createdDate") String sortColumn,
+			@RequestParam(value = "sortDirection", defaultValue = "DESC") Direction sortDirection,
+			@PathVariable("userId") Long userId)
+	{
+		Page<Review> result = reviewService.listReviewsByPosterId(userId, page, pageSize, sortColumn, sortDirection);
+		List<ReviewDTO> dtos = ReviewConverter.toDTOs(result.getContent());
+
+		Integer totalPages = result.getTotalPages();
+
+		PageableDTO pageable = PageableDTO.builder()
+				.page(page)
+				.pageSize(pageSize)
+				.totalPages(totalPages)
+				.list(dtos)
+				.build();
+
+		return pageable;
+	}
+
+	@GetMapping("/{deliveryId}")
+	public List<ReviewDTO> getReviewsByDeliveryID(@PathVariable("deliveryId") Long deliveryId)
+	{
+		List<Review> result = reviewService.listReviewsByDeliveryID(deliveryId);
+		List<ReviewDTO> dtos = ReviewConverter.toDTOs(result);
+		return dtos;
+	}
+
 	@PostMapping(path = "/{deliveryId}")
-	public void createReview(@RequestBody(required = true) Review review,
+	public ReviewDTO createReview(@RequestBody(required = true) ReviewDTO reviewDTO,
 							 @PathVariable("deliveryId") Long deliveryId) {
-		Delivery delivery = deliveryRepository.findById(deliveryId).orElse(null);
-		if (delivery != null) {
-			Date now = new Date();
-			review.setCreatedDate(now);
-			review.setModifiedDate(now);
-			review.setPostedBy(user.getUsername());
-			reviewRepository.save(review);
-		} else {
-			// TODO add and return an API error message
-		}
+		return ReviewConverter.toDTO(reviewService.createReview(deliveryId, ReviewConverter.fromDTO(reviewDTO)));
 	}
 	
 	@DeleteMapping(path = "/{id}")

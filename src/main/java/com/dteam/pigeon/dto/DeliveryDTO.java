@@ -1,5 +1,6 @@
 package com.dteam.pigeon.dto;
 
+import com.dteam.pigeon.model.enums.DeliveryStatus;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -36,6 +37,7 @@ public class DeliveryDTO implements Serializable {
     private Integer weight;
     private Long userReviewId;
     private Long delivererReviewId;
+    private DeliveryStatus status;
 
     private Date createdDate;
     private Date modifiedDate;

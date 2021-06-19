@@ -3,7 +3,19 @@ package com.dteam.pigeon.dto.converters;
 import com.dteam.pigeon.dto.ReviewDTO;
 import com.dteam.pigeon.model.Review;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
+
 public class ReviewConverter {
+
+    public static List<ReviewDTO> toDTOs(List<Review> reviews) {
+
+        if (reviews == null || reviews.isEmpty())
+            return new ArrayList<>();
+
+        return reviews.stream().map(ReviewConverter::toDTO).collect(Collectors.toList());
+    }
 
     public static ReviewDTO toDTO(Review review) {
 
@@ -16,6 +28,7 @@ public class ReviewConverter {
                 .deliveryId(review.getDeliveryId())
                 .reviewType(review.getReviewType())
                 .postedBy(review.getPostedBy())
+                .posterId(review.getPosterId())
                 .userId(review.getUserId())
                 .stars(review.getStars())
                 .createdDate(review.getCreatedDate())
@@ -33,12 +46,8 @@ public class ReviewConverter {
                 .id(dto.getId())
                 .review(dto.getReview())
                 .reviewType(dto.getReviewType())
-                .deliveryId(dto.getDeliveryId())
-                .userId(dto.getUserId())
-                .postedBy(dto.getPostedBy())
                 .stars(dto.getStars()).build();
-        review.setCreatedDate(dto.getCreatedDate());
-        review.setModifiedDate(dto.getModifiedDate());
+
         return review;
     }
 

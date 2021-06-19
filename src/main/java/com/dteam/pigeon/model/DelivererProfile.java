@@ -45,8 +45,8 @@ public class DelivererProfile extends Profile {
         this.id = id;
     }
 
-    public DelivererProfile(Long id, String jmbg, String name, String lastName, String username, String email, Image photo, Address address, String phoneNumber, Double rating, Integer reviewCount, boolean legalEntity) {
-        super(name, lastName, username, email, photo, address, phoneNumber, rating, reviewCount);
+    public DelivererProfile(Long id, String jmbg, String name, String lastName, String username, String email, Image photo, Address address, String phoneNumber, boolean legalEntity) {
+        super(name, lastName, username, email, photo, address, phoneNumber);
         this.jmbg = jmbg;
         this.legalEntity = legalEntity;
         this.id = id;

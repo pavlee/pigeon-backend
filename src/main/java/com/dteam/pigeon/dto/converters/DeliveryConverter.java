@@ -5,7 +5,18 @@ import com.dteam.pigeon.model.DelivererProfile;
 import com.dteam.pigeon.model.Delivery;
 import com.dteam.pigeon.model.UserProfile;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
+
 public class DeliveryConverter {
+
+    public static List<DeliveryDTO> toDTOs(List<Delivery> deliveries) {
+        if (deliveries == null || deliveries.isEmpty())
+            return new ArrayList<>();
+
+        return deliveries.stream().map(DeliveryConverter::toDTO).collect(Collectors.toList());
+    }
 
     public static DeliveryDTO toDTO(Delivery delivery) {
         DeliveryDTO dto = DeliveryDTO.builder()
@@ -26,6 +37,7 @@ public class DeliveryConverter {
                 .weight(delivery.getWeight())
                 .userReviewId(delivery.getUserReview() != null ? delivery.getUserReview().getId() : null)
                 .delivererReviewId(delivery.getDelivererReview() != null ? delivery.getDelivererReview().getId() : null)
+                .status(delivery.getStatus())
                 .build();
         return dto;
     }
@@ -44,9 +56,6 @@ public class DeliveryConverter {
                 .timeStarted(dto.getTimeStarted())
                 .weight(dto.getWeight())
                 .build();
-
-        delivery.setCreatedDate(dto.getCreatedDate());
-        delivery.setModifiedDate(dto.getModifiedDate());
 
         return delivery;
     }

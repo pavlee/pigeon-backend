@@ -44,8 +44,6 @@ public class ImageConverter {
                 .thumbnailPath(dto.getThumbnailPath())
                 .build();
 
-        image.setCreatedDate(dto.getCreatedDate());
-        image.setModifiedDate(dto.getModifiedDate());
         return image;
     }
 

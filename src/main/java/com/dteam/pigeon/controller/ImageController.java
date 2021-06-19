@@ -1,7 +1,10 @@
 package com.dteam.pigeon.controller;
 
-import java.io.IOException;
-
+import com.dteam.pigeon.data.api.ImageRepository;
+import com.dteam.pigeon.dto.ImageDTO;
+import com.dteam.pigeon.dto.converters.ImageConverter;
+import com.dteam.pigeon.model.Image;
+import com.dteam.pigeon.service.ImageService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -13,8 +16,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
-import com.dteam.pigeon.data.api.ImageRepository;
-import com.dteam.pigeon.service.ImageService;
+import java.io.IOException;
 
 @RestController
 @RequestMapping("images")
@@ -32,8 +34,9 @@ public class ImageController {
     		@RequestParam(defaultValue = "false") Boolean main) {
     	
 		try {
-			imageService.saveDeliveryPhoto(deliveryId, file, main);
-			return ResponseEntity.status(HttpStatus.CREATED).build();
+			Image newPhoto = imageService.saveDeliveryPhoto(deliveryId, file, main);
+			ImageDTO dto = ImageConverter.toDTO(newPhoto);
+			return ResponseEntity.status(HttpStatus.CREATED).body(dto);
 		} catch (IOException e) {
 			e.printStackTrace();
 			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
@@ -45,8 +48,9 @@ public class ImageController {
 									  @RequestParam("file") MultipartFile file) {
 
 		try {
-			imageService.saveProfilePhoto(username, file);
-			return ResponseEntity.status(HttpStatus.CREATED).build();
+			Image newPhoto = imageService.saveProfilePhoto(username, file);
+			ImageDTO dto = ImageConverter.toDTO(newPhoto);
+			return ResponseEntity.status(HttpStatus.CREATED).body(dto);
 		} catch (IOException e) {
 			e.printStackTrace();
 			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();

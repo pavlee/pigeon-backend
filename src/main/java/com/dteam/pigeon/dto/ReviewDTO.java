@@ -17,6 +17,7 @@ public class ReviewDTO implements Serializable {
     private Long id;
     private Long deliveryId;
     private Long userId;
+    private Long posterId;
     private String postedBy;
     private String review;
     private Integer stars;

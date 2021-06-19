@@ -34,8 +34,6 @@ public class BidConverter {
                 .price(dto.getPrice())
                 .build();
 
-        bid.setCreatedDate(dto.getCreatedDate());
-        bid.setModifiedDate(dto.getModifiedDate());
         return bid;
     }
 

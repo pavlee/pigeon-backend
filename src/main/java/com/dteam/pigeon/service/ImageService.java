@@ -2,11 +2,22 @@ package com.dteam.pigeon.service;
 
 import com.dteam.pigeon.data.api.DelivererProfileRepository;
 import com.dteam.pigeon.data.api.DeliveryRepository;
+import com.dteam.pigeon.data.api.ImageRepository;
 import com.dteam.pigeon.data.api.UserProfileRepository;
 import com.dteam.pigeon.model.DelivererProfile;
 import com.dteam.pigeon.model.Delivery;
+import com.dteam.pigeon.model.Image;
 import com.dteam.pigeon.model.UserProfile;
 import com.dteam.pigeon.model.base.Profile;
+import org.imgscalr.Scalr;
+import org.imgscalr.Scalr.Mode;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
+
+import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -17,14 +28,6 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.text.SimpleDateFormat;
 import java.util.Date;
-import javax.imageio.ImageIO;
-import org.imgscalr.Scalr;
-import org.imgscalr.Scalr.Mode;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.multipart.MultipartFile;
 
 @Service
 @Transactional
@@ -50,7 +53,10 @@ public class ImageService {
 	@Autowired
 	private DelivererProfileRepository delivererRepository;
 
-	public void saveProfilePhoto(String username, MultipartFile file) throws IOException {
+	@Autowired
+	private ImageRepository imageRepository;
+
+	public Image saveProfilePhoto(String username, MultipartFile file) throws IOException {
 		Path fullSizeImage = saveImage(file, CONTEXT_DIR_PROFILES);
 		Path thumbnailImage = generateThumbnail(fullSizeImage, CONTEXT_DIR_PROFILES);
 
@@ -66,6 +72,9 @@ public class ImageService {
 		Date now = new Date();
 		photo.setCreatedDate(now);
 		photo.setModifiedDate(now);
+
+		photo = imageRepository.save(photo);
+
 		profile.setPhoto(photo);
 
 		if (profile instanceof UserProfile) {
@@ -74,9 +83,10 @@ public class ImageService {
 			delivererRepository.save((DelivererProfile) profile);
 		}
 
+		return photo;
 	}
 
-	public void saveDeliveryPhoto(Long deliveryId, MultipartFile file, boolean mainPhoto) throws IOException {
+	public Image saveDeliveryPhoto(Long deliveryId, MultipartFile file, boolean mainPhoto) throws IOException {
 		String contextDir = "deliveries";
 		// save full size image
 		Path fullSizeImage = saveImage(file, CONTEXT_DIR_DELIVERY);
@@ -103,8 +113,12 @@ public class ImageService {
 		Date now = new Date();
 		newImage.setCreatedDate(now);
 		newImage.setModifiedDate(now);
+
+		newImage = imageRepository.save(newImage);
+
 		delivery.getPhotos().add(newImage);
-		deliveries.save(delivery);
+		delivery = deliveries.save(delivery);
+		return newImage;
 	}
 
 	private Path saveImage(MultipartFile file, String contextDir) throws IOException {
