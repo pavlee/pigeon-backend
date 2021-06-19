@@ -3,6 +3,8 @@ package com.dteam.pigeon.controller;
 import com.dteam.pigeon.data.api.DelivererProfileRepository;
 import com.dteam.pigeon.data.api.UserProfileRepository;
 import com.dteam.pigeon.dto.PageableDTO;
+import com.dteam.pigeon.dto.ProfileDTO;
+import com.dteam.pigeon.dto.converters.ProfileConverter;
 import com.dteam.pigeon.model.DelivererProfile;
 import com.dteam.pigeon.model.Review;
 import com.dteam.pigeon.model.UserProfile;
@@ -83,7 +85,9 @@ public class ProfilesController {
      * failiure of database transaction. Moglo bi se pogledati kasnije da se ovo unaprijedi
      */
     @PostMapping(path = "user")
-    public void createUserProfile(@RequestBody(required = true) UserProfile profile) {
+    public void createUserProfile(@RequestBody(required = true) ProfileDTO profileDTO) {
+
+        UserProfile profile = (UserProfile) ProfileConverter.fromDTO(profileDTO);
         UserRepresentation keycloakUser = keycloak.mapAppUserToKeycloakRepresentation(profile);
 
         // if id is not null then user already exists in keycloak. In this case throw return failed response
@@ -95,7 +99,7 @@ public class ProfilesController {
         // add credentials to the new user
         CredentialRepresentation credential = new CredentialRepresentation();
         // user field Password is transient, and should be available only when updating password or creating a new user
-        credential.setValue(profile.getPassword());
+        credential.setValue(profileDTO.getPassword());
         credential.setType("password");
 
         try {
@@ -112,7 +116,9 @@ public class ProfilesController {
     }
 
     @PostMapping(path = "deliverer")
-    public void createDelivererProfile(@RequestBody(required = true) DelivererProfile profile) {
+    public void createDelivererProfile(@RequestBody(required = true) ProfileDTO profileDTO) {
+
+        DelivererProfile profile = (DelivererProfile) ProfileConverter.fromDTO(profileDTO);
         UserRepresentation keycloakUser = keycloak.mapAppUserToKeycloakRepresentation(profile);
 
         if (keycloakUser.getId() != null) {
@@ -120,7 +126,7 @@ public class ProfilesController {
         }
 
         CredentialRepresentation credential = new CredentialRepresentation();
-        credential.setValue(profile.getPassword());
+        credential.setValue(profileDTO.getPassword());
 
         try {
             keycloak.addUserWithCredentials(keycloakUser, credential);

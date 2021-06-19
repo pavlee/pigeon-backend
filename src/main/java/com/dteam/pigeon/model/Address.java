@@ -10,9 +10,17 @@ import javax.persistence.Table;
 
 import com.dteam.pigeon.model.base.Base;
 import com.dteam.pigeon.model.codelist.Place;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Entity
 @Table(schema = "main")
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@Data
 public class Address extends Base {
 
 	/**

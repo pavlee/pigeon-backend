@@ -11,9 +11,17 @@ import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
 
 import com.dteam.pigeon.model.base.Base;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Entity
 @Table(schema = "main")
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@Data
 public class Bid extends Base {
 
 	/**
@@ -33,6 +41,10 @@ public class Bid extends Base {
 	private Delivery delivery;
 	
 	private BigDecimal price;
+
+	public Bid(Long id) {
+		this.id = id;
+	}
 
 	public Long getId() {
 		return id;

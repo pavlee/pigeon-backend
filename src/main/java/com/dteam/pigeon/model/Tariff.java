@@ -14,8 +14,8 @@ import javax.persistence.ManyToOne;
 import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
 
-@Entity
-@Table(schema = "main")
+//@Entity
+//@Table(schema = "main")
 public class Tariff extends Base {
 
 	/**

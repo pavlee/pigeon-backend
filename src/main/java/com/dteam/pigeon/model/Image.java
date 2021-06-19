@@ -8,9 +8,17 @@ import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
 
 import com.dteam.pigeon.model.base.Base;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Entity
 @Table(schema = "main")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class Image extends Base {
 
 	/**
