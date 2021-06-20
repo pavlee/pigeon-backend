@@ -1,5 +1,6 @@
 package com.dteam.pigeon.dto;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -12,13 +13,17 @@ import java.util.Date;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class BidDTO {
+@JsonInclude(JsonInclude.Include.NON_NULL)
+public class TakeRequestDTO {
 
     private Long id;
     private Date createdDate;
     private Date modifiedDate;
-    private Long delivererId;
+    private ProfileDTO user;
+    private ProfileDTO deliverer;
+    private DeliveryDTO delivery;
     private Long deliveryId;
     private BigDecimal price;
+    private boolean confirmed;
 
 }

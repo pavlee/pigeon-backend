@@ -21,7 +21,7 @@ import java.math.BigDecimal;
 @AllArgsConstructor
 @Builder
 @Data
-public class Bid extends Base {
+public class TakeRequest extends Base {
 
 	/**
 	 * 
@@ -29,52 +29,21 @@ public class Bid extends Base {
 	private static final long serialVersionUID = 1L;
 
 	@Id
-	@GeneratedValue(generator = "bid_gen", strategy = GenerationType.SEQUENCE)
-	@SequenceGenerator(name = "bid_gen", sequenceName = "bid_seq")
+	@GeneratedValue(generator = "take_request_gen", strategy = GenerationType.SEQUENCE)
+	@SequenceGenerator(name = "take_request_gen", sequenceName = "take_request_seq")
 	private Long id;
 	
 	@ManyToOne
 	private DelivererProfile deliverer;
+
+	@ManyToOne
+	private UserProfile user;
 	
 	@ManyToOne
 	private Delivery delivery;
-	
+
 	private BigDecimal price;
 
-	public Bid(Long id) {
-		this.id = id;
-	}
+	private boolean confirmed;
 
-	public Long getId() {
-		return id;
-	}
-
-	public void setId(Long id) {
-		this.id = id;
-	}
-
-	public DelivererProfile getDeliverer() {
-		return deliverer;
-	}
-
-	public void setDeliverer(DelivererProfile deliverer) {
-		this.deliverer = deliverer;
-	}
-
-	public BigDecimal getPrice() {
-		return price;
-	}
-
-	public void setPrice(BigDecimal price) {
-		this.price = price;
-	}
-
-	public Delivery getDelivery() {
-		return delivery;
-	}
-
-	public void setDelivery(Delivery delivery) {
-		this.delivery = delivery;
-	}
-	
 }

@@ -46,8 +46,13 @@ public class ReviewService {
 
         if (delivery != null) {
 
+            if (delivery.getStatus() == DeliveryStatus.CANCELED) {
+                // TODO can't vote on canceled delivery
+                return null;
+            }
+
             if (delivery.getStatus() != DeliveryStatus.SUCCESSFUL && delivery.getStatus() != DeliveryStatus.FAILED) {
-                // TODO throw exception
+                // TODO can vote only after delivery is in one of these phases
                 return null;
             }
 
