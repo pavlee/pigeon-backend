@@ -14,11 +14,10 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import javax.ws.rs.core.Response;
 import java.util.List;
 
 @RestController
-@RequestMapping("takeRequest")
+@RequestMapping("/takeRequest")
 public class TakeRequestController {
 
     @Autowired
@@ -35,9 +34,8 @@ public class TakeRequestController {
     }
 
     @PostMapping("/confirm/{id}")
-    public Response confirmRequest(@PathVariable("id") Long id) {
+    public void confirmRequest(@PathVariable("id") Long id) {
         takeRequestService.confirmRequest(id);
-        return Response.ok().build();
     }
 
     @GetMapping

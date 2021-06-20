@@ -29,12 +29,12 @@ public class UserService {
 		return profile;
 	}
 
-	public UserProfile getUserProfile(User user) {
-		return (UserProfile) getUser(user);
+	public UserProfile getUserProfile(String username) {
+		return (UserProfile) userRepository.findByUsername(username).stream().findFirst().orElse(null);
 	}
 
-	public DelivererProfile getDelivererProfile(User user) {
-		return (DelivererProfile) getUser(user);
+	public DelivererProfile getDelivererProfile(String username) {
+		return (DelivererProfile) delivererRepository.findByUsername(username).stream().findFirst().orElse(null);
 	}
 
 	public Profile getUser(User user) {

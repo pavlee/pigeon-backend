@@ -20,7 +20,8 @@ INSERT INTO main.user_setting (id, username, value, setting_code) VALUES (53, 'm
 select setval('main.settings_seq', 3);
 
 INSERT INTO main.deliverer_profile (id, created_date, modified_date, email, name, phone_number, rating, review_count, username, jmbg, legal_entity, address_id, photo_id, id_document_photo_id) VALUES (2, '2020-10-24 11:23:31.972000', '2020-10-24 11:23:31.972000', 'metak@example.com', 'Kurirska sluzba Metak', '+38269122032', null, null, 'metak@example.com', '0407996210025', true, 53, null, null);
-select setval('main.deliverer_profile_seq', 2);
+INSERT INTO main.deliverer_profile (id, created_date, modified_date, email, name, phone_number, rating, review_count, username, jmbg, legal_entity, address_id, photo_id, id_document_photo_id) VALUES (3, '2020-10-24 11:23:31.972000', '2020-10-24 11:23:31.972000', 'pavle.milic@synergysuite.com', '', '+38269999999', null, null, 'pavle.milic@synergysuite.com', '0407996210025', true, 53, null, null);
+select setval('main.deliverer_profile_seq', 3);
 
 INSERT INTO main.deliverer_profile_settings (deliverer_profile_id, settings_id) VALUES (2, 52);
 INSERT INTO main.deliverer_profile_settings (deliverer_profile_id, settings_id) VALUES (2, 53);

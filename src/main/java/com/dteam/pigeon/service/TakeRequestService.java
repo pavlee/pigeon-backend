@@ -1,6 +1,7 @@
 package com.dteam.pigeon.service;
 
 import com.dteam.pigeon.controller.exception.BadInputException;
+import com.dteam.pigeon.controller.exception.NotFoundException;
 import com.dteam.pigeon.data.api.DeliveryRepository;
 import com.dteam.pigeon.data.api.TakeRequestRepository;
 import com.dteam.pigeon.enums.SecurityRole;
@@ -16,6 +17,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.List;
 
 @Service
@@ -35,34 +37,39 @@ public class TakeRequestService {
     private User user;
 
     public List<TakeRequest> findByUser(Long userId) {
-        return takeRequestRepository.findByUser(userId, Sort.by(Sort.Direction.DESC, "createdDate"));
+        return takeRequestRepository.findByUserId(userId, Sort.by(Sort.Direction.DESC, "createdDate"));
     }
 
     public List<TakeRequest> findByDeliverer(Long delivererId) {
-        return takeRequestRepository.findByDeliverer(delivererId, Sort.by(Sort.Direction.DESC, "createdDate"));
+        return takeRequestRepository.findByDelivererId(delivererId, Sort.by(Sort.Direction.DESC, "createdDate"));
     }
 
     public List<TakeRequest> findForCurrentUser() {
         List<TakeRequest> requests = new ArrayList<>();
         if (user.getRealmRoles().contains(SecurityRole.USER.getName())) {
-            UserProfile profile = (UserProfile) userService.getUser(user.getUsername());
+            UserProfile profile = userService.getUserProfile(user.getUsername());
             List<TakeRequest> result = findByUser(profile.getId());
-            requests.addAll(requests);
+            requests.addAll(result);
         }
 
         if (user.getRealmRoles().contains(SecurityRole.DELIVERER.getName())) {
-            DelivererProfile profile = (DelivererProfile) userService.getUser(user.getUsername());
+            DelivererProfile profile = userService.getDelivererProfile(user.getUsername());
             List<TakeRequest> result = findByDeliverer(profile.getId());
-            requests.addAll(requests);
+            requests.addAll(result);
         }
 
-        return requests;
+        return new ArrayList<>(new HashSet<>(requests));
     }
 
     public TakeRequest createRequest(TakeRequest takeRequest) {
         Delivery delivery = deliveryRepository.findById(takeRequest.getDelivery().getId()).orElse(null);
+
+        if (delivery == null) {
+            throw new NotFoundException(String.format("Unable to create take request. Delivery with id %d was not found", takeRequest.getDelivery().getId()));
+        }
+
         UserProfile userProfile = delivery.getUser();
-        DelivererProfile delivererProfile = (DelivererProfile) userService.getUser(user.getUsername());
+        DelivererProfile delivererProfile = userService.getDelivererProfile(user.getUsername());
 
         if (!user.getRealmRoles().contains(SecurityRole.DELIVERER.getName())) {
             throw new BadInputException(String.format("Unable to create new take request. User must have Deliverer role in order to create a take request"));
@@ -72,7 +79,7 @@ public class TakeRequestService {
             throw new BadInputException(String.format("Unable to create new take request. Delivery with id %d doesn't exist", takeRequest.getDelivery().getId()));
         }
 
-        TakeRequest existingTakeRequest = takeRequestRepository.findByUserAndDelivery(takeRequest.getUser().getId(), takeRequest.getDelivery().getId()).orElse(null);
+        TakeRequest existingTakeRequest = takeRequestRepository.findByUserIdAndDeliveryId(delivery.getUser().getId(), takeRequest.getDelivery().getId()).orElse(null);
         if (existingTakeRequest != null) {
             throw new BadInputException(String.format("Take request %d already exists for this userId and deliveryId", existingTakeRequest.getId()));
         }
@@ -86,9 +93,9 @@ public class TakeRequestService {
         return takeRequestRepository.save(takeRequest);
     }
 
-    public void confirmRequest(Long requestId) throws BadInputException {
+    public void confirmRequest(Long requestId) {
 
-        if (user.getRealmRoles().contains(SecurityRole.USER.getName())) {
+        if (!user.getRealmRoles().contains(SecurityRole.USER.getName())) {
             throw new BadInputException("Unable to perform operation. User doesn't have permission");
         }
 
