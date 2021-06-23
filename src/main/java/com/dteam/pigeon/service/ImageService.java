@@ -27,6 +27,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Date;
 
 @Service
@@ -87,14 +88,17 @@ public class ImageService {
 	}
 
 	public Image saveDeliveryPhoto(Long deliveryId, MultipartFile file, boolean mainPhoto) throws IOException {
+		Delivery delivery = deliveries.findById(deliveryId).get();
+		return saveDeliveryPhoto(delivery, file, mainPhoto);
+	}
+
+	public Image saveDeliveryPhoto(Delivery delivery, MultipartFile file, boolean mainPhoto) throws IOException {
 		String contextDir = "deliveries";
 		// save full size image
 		Path fullSizeImage = saveImage(file, CONTEXT_DIR_DELIVERY);
 		
 		// save thumbnail
 		Path thumbnailImage = generateThumbnail(fullSizeImage, CONTEXT_DIR_DELIVERY);
-		
-		Delivery delivery = deliveries.findById(deliveryId).get();
 		com.dteam.pigeon.model.Image newImage = new com.dteam.pigeon.model.Image();
 		
 		if (mainPhoto) {
@@ -116,6 +120,8 @@ public class ImageService {
 
 		newImage = imageRepository.save(newImage);
 
+		if (delivery.getPhotos() == null)
+			delivery.setPhotos(new ArrayList<>());
 		delivery.getPhotos().add(newImage);
 		delivery = deliveries.save(delivery);
 		return newImage;

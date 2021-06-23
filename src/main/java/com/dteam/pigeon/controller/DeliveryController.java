@@ -13,10 +13,11 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 
@@ -52,9 +53,9 @@ public class DeliveryController {
 	}
 
 	@PostMapping
-	public DeliveryDTO createDelivery(@RequestBody(required = true) DeliveryDTO deliveryDTO) {
+	public DeliveryDTO createDelivery(@RequestPart(value = "delivery", required = true) DeliveryDTO deliveryDTO, @RequestPart("files") MultipartFile[] files) {
 		Delivery delivery = DeliveryConverter.fromDTO(deliveryDTO);
-		delivery = deliveryService.createDelivery(delivery);
+		delivery = deliveryService.createDelivery(delivery, files);
 		return DeliveryConverter.toDTO(delivery);
 	}
 	

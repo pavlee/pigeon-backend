@@ -1,5 +1,6 @@
 package com.dteam.pigeon.service;
 
+import com.dteam.pigeon.controller.exception.InternalServerException;
 import com.dteam.pigeon.data.api.DeliveryRepository;
 import com.dteam.pigeon.model.DelivererProfile;
 import com.dteam.pigeon.model.Delivery;
@@ -13,6 +14,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.Date;
 
@@ -27,9 +29,12 @@ public class DeliveryService {
     private UserService userService;
 
     @Autowired
+    private ImageService imageService;
+
+    @Autowired
     private User user;
 
-    public Delivery createDelivery(Delivery delivery) {
+    public Delivery createDelivery(Delivery delivery, MultipartFile[] files) {
         Profile profile = userService.getUser(user);
 
         if (profile instanceof UserProfile) {
@@ -41,7 +46,19 @@ public class DeliveryService {
         delivery.setCreatedDate(new Date());
         delivery.setVisible(false);
         delivery.setDeleted(false);
-        return deliveryRepository.save(delivery);
+
+        delivery = deliveryRepository.save(delivery);
+
+        for (MultipartFile file : files) {
+            try {
+                imageService.saveDeliveryPhoto(delivery, file, false);
+            } catch (Exception e) {
+                e.printStackTrace();
+                throw new InternalServerException(String.format("Erorr occurred when trying to save file '%s'", file.getOriginalFilename()));
+            }
+        }
+
+        return delivery;
     }
 
     public Page<Delivery> listDeliveries(Integer page, Integer pageSize, String sortColumn, Sort.Direction sortDirection) {

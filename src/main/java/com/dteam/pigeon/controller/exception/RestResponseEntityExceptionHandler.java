@@ -1,7 +1,6 @@
 package com.dteam.pigeon.controller.exception;
 
 import com.dteam.pigeon.dto.ErrorResponse;
-import org.aspectj.weaver.ast.Not;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -29,6 +28,14 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 		details.add(ex.getLocalizedMessage());
 		ErrorResponse error = new ErrorResponse(ex.getMessage(), details);
 		return new ResponseEntity(error, HttpStatus.NOT_FOUND);
+	}
+
+	@ExceptionHandler(InternalServerException.class)
+	public final ResponseEntity<Object> handleInternalServerException(InternalServerException ex, WebRequest request) {
+		List<String> details = new ArrayList<>();
+		details.add(ex.getLocalizedMessage());
+		ErrorResponse error = new ErrorResponse(ex.getMessage(), details);
+		return new ResponseEntity(error, HttpStatus.INTERNAL_SERVER_ERROR);
 	}
 
 	@ExceptionHandler(Exception.class)
