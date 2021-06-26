@@ -63,9 +63,11 @@ public class ProfileConverter {
         if (dto.getProfileType() == ProfileType.USER) {
             profile = new UserProfile(dto.getId(), dto.getName(), dto.getLastName(), dto.getUsername(), dto.getEmail(),
                     ImageConverter.fromDTO(dto.getPhoto()), AddressConverter.fromDTO(dto.getAddress()), dto.getPhoneNumber());
+            profile.setPassword(dto.getPassword());
         } else if (dto.getProfileType() == ProfileType.DELIVERER) {
             profile = new DelivererProfile(dto.getId(), dto.getJmbg(), dto.getName(), dto.getLastName(), dto.getUsername(), dto.getEmail(),
                     ImageConverter.fromDTO(dto.getPhoto()), AddressConverter.fromDTO(dto.getAddress()), dto.getPhoneNumber(), dto.isLegalEntity());
+            profile.setPassword(dto.getPassword());
         }
 
         return profile;

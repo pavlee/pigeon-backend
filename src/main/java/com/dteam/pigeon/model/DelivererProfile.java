@@ -52,4 +52,12 @@ public class DelivererProfile extends Profile {
         this.id = id;
     }
 
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
 }

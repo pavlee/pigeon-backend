@@ -30,6 +30,14 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 		return new ResponseEntity(error, HttpStatus.NOT_FOUND);
 	}
 
+	@ExceptionHandler(ConflictException.class)
+	public final ResponseEntity<Object> handleConflictException(ConflictException ex, WebRequest request) {
+		List<String> details = new ArrayList<>();
+		details.add(ex.getLocalizedMessage());
+		ErrorResponse error = new ErrorResponse(ex.getMessage(), details);
+		return new ResponseEntity(error, HttpStatus.CONFLICT);
+	}
+
 	@ExceptionHandler(InternalServerException.class)
 	public final ResponseEntity<Object> handleInternalServerException(InternalServerException ex, WebRequest request) {
 		List<String> details = new ArrayList<>();
