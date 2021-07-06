@@ -24,6 +24,9 @@ services:
   keycloak:
     image: jboss/keycloak:11.0.0
     container_name: test_keycloak
+    volumes:
+      - /opt/resources/pigeon/keycloak-themes/pigeon:/opt/jboss/keycloak/themes/pigeon
+      - /etc/localtime:/etc/localtime:ro
     restart: on-failure:10
     ports:
       - 8080:8080

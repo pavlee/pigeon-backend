@@ -18,6 +18,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.validation.constraints.NotNull;
+import javax.ws.rs.DefaultValue;
+import javax.ws.rs.QueryParam;
 import java.util.List;
 
 @RestController
@@ -56,16 +59,16 @@ public class ProfilesController {
     }
 
     @PostMapping(path = "user")
-    public ProfileDTO createUserProfile(@RequestBody(required = true) ProfileDTO profileDTO) {
+    public ProfileDTO createUserProfile(@RequestBody(required = true) ProfileDTO profileDTO, @QueryParam(value = "kcUserExists") @DefaultValue("false") boolean kcUserExists) {
         UserProfile profile = (UserProfile) ProfileConverter.fromDTO(profileDTO);
-        profile = userService.createUserProfile(profile);
+        profile = userService.createUserProfile(profile, kcUserExists);
         return ProfileConverter.toDTO(profile);
     }
 
     @PostMapping(path = "deliverer")
-    public ProfileDTO createDelivererProfile(@RequestBody(required = true) ProfileDTO profileDTO) {
+    public ProfileDTO createDelivererProfile(@RequestBody(required = true) ProfileDTO profileDTO, @QueryParam(value = "kcUserExists") @DefaultValue("false") boolean kcUserExists) {
         DelivererProfile profile = (DelivererProfile) ProfileConverter.fromDTO(profileDTO);
-        profile = userService.createDelivererProfile(profile);
+        profile = userService.createDelivererProfile(profile, kcUserExists);
         return ProfileConverter.toDTO(profile);
     }
 

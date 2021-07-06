@@ -22,7 +22,10 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
+import java.util.List;
 
 @Service
 @Transactional
@@ -93,34 +96,54 @@ public class UserService {
 		return result;
 	}
 
-	public DelivererProfile createDelivererProfile(DelivererProfile deliverer) {
-		return (DelivererProfile) createUser(deliverer);
+	public DelivererProfile createDelivererProfile(DelivererProfile deliverer, boolean kcUserExists) {
+		return (DelivererProfile) createUser(deliverer, kcUserExists);
 	}
 
-	public UserProfile createUserProfile(UserProfile user) {
-		return (UserProfile) createUser(user);
+	public UserProfile createUserProfile(UserProfile user, boolean kcUserExists) {
+		return (UserProfile) createUser(user, kcUserExists);
 	}
 
-	public Profile createUser(Profile profile) {
+	public Profile createUser(Profile profile, boolean kcUserExists) {
 		UserRepresentation keycloakUser = keycloak.mapAppUserToKeycloakRepresentation(profile, profile.getUsername());
 
-		if (keycloakUser.getId() != null) {
-			throw new ConflictException("User with the same username already exists");
+		if (!kcUserExists && keycloakUser.getId() != null) {
+			throw new ConflictException(String.format("User with username %s already exists", profile.getUsername()));
 		}
 
-		CredentialRepresentation credential = new CredentialRepresentation();
-		credential.setValue(profile.getPassword());
+		if (!userRepository.findByUsername(profile.getUsername()).isEmpty()) {
+			throw new ConflictException(String.format("User with username %s already exists in the database", profile.getUsername()));
+		}
 
 		try {
 			Date now = new Date();
 			profile.setCreatedDate(now);
 			profile.setModifiedDate(now);
+			String password = profile.getPassword();
+
 			if (profile instanceof DelivererProfile) {
 				profile = delivererRepository.save((DelivererProfile) profile);
 			} else {
 				profile = userRepository.save((UserProfile) profile);
 			}
-			keycloak.addUserWithCredentials(keycloakUser, credential);
+
+			if (!kcUserExists) {
+				CredentialRepresentation credential = new CredentialRepresentation();
+				credential.setValue(password);
+				keycloak.addUserWithCredentials(keycloakUser, credential);
+			} else {
+				// in the case of existing user just add roles to keycloak. This is mainly the case with social logins
+				// using external identity providers, where the keycloak user is created upon first login, but we don't
+				// have any roles assigned to it, and the user profile doesn't exist inside our database
+				List<String> roles = new ArrayList<>();
+				if (profile instanceof DelivererProfile) {
+					roles.add(SecurityRole.DELIVERER.getName());
+				} else {
+					roles.add(SecurityRole.USER.getName());
+				}
+
+				keycloak.addRealmRolesToUser(keycloakUser.getId(), roles);
+			}
 			return profile;
 		} catch (Exception e) {
 			e.printStackTrace();

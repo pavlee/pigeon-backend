@@ -53,7 +53,7 @@ public class DeliveryController {
 	}
 
 	@PostMapping
-	public DeliveryDTO createDelivery(@RequestPart(value = "delivery", required = true) DeliveryDTO deliveryDTO, @RequestPart("files") MultipartFile[] files) {
+	public DeliveryDTO createDelivery(@RequestPart("delivery") DeliveryDTO deliveryDTO, @RequestPart("files") MultipartFile[] files) {
 		Delivery delivery = DeliveryConverter.fromDTO(deliveryDTO);
 		delivery = deliveryService.createDelivery(delivery, files);
 		return DeliveryConverter.toDTO(delivery);

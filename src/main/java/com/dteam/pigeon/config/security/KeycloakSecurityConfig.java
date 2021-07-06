@@ -30,7 +30,7 @@ public class KeycloakSecurityConfig extends KeycloakWebSecurityConfigurerAdapter
                 .antMatchers(HttpMethod.DELETE, "/deliveries/*").hasAnyRole(SecurityRole.USER.getName(), SecurityRole.DELIVERER.getName())
                 .antMatchers(HttpMethod.POST, "/reviews/*").hasAnyRole(SecurityRole.USER.getName(), SecurityRole.DELIVERER.getName())
                 .antMatchers(HttpMethod.DELETE, "/reviews/*").hasAnyRole(SecurityRole.USER.getName(), SecurityRole.DELIVERER.getName())
-                .antMatchers(HttpMethod.POST, "/profile/*").hasAnyRole(SecurityRole.USER.getName(), SecurityRole.DELIVERER.getName())
+                .antMatchers(HttpMethod.PUT, "/profile/*").hasAnyRole(SecurityRole.USER.getName(), SecurityRole.DELIVERER.getName())
                 .antMatchers(HttpMethod.DELETE, "/profile/*").hasAnyRole(SecurityRole.USER.getName(), SecurityRole.DELIVERER.getName())
                 .antMatchers(HttpMethod.POST, "/takeRequest/*").hasAnyRole(SecurityRole.USER.getName(), SecurityRole.DELIVERER.getName())
                 .antMatchers(HttpMethod.DELETE, "/takeRequest/*").hasAnyRole(SecurityRole.USER.getName(), SecurityRole.DELIVERER.getName())

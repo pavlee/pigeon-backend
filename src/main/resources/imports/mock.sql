@@ -7,6 +7,7 @@ select setval('main.gmaps_location_seq', 2);
 
 INSERT INTO main.address (id, created_date, modified_date, address, place_id) VALUES (1, null, null, 'Adresa iz slobodnog polja', 1);
 INSERT INTO main.address (id, created_date, modified_date, address, place_id) VALUES (53, null, null, 'Adresa iz slobodnog polja', 2);
+INSERT INTO main.address (id, created_date, modified_date, address, place_id) VALUES (3, null, null, 'Adresa iz slobodnog polja', null);
 select setval('main.address_seq', 2);
 
 INSERT INTO main.image (id, created_date, modified_date, main, path, thumbnail_path) VALUES (1, '2020-10-24 11:10:46.009000', '2020-10-24 11:10:46.009000', false, '24102020T111045.jpg', '24102020T111045.jpg');
@@ -31,6 +32,7 @@ INSERT INTO main.deliverer_profile_settings (deliverer_profile_id, settings_id) 
 
 INSERT INTO main.user_profile (id, created_date, modified_date, email, name, phone_number, rating, review_count, username, last_name, address_id, photo_id) VALUES (1, '2020-10-24 10:48:40.452000', '2020-10-24 10:48:40.452000', 'rusovic@example.com', 'Goran', '+38269122032', null, null, 'rusovic@example.com', 'Rusovic', 1, 1);
 INSERT INTO main.user_profile (id, created_date, modified_date, email, name, phone_number, rating, review_count, username, last_name, address_id, photo_id) VALUES (2, '2020-10-24 19:26:15.000000', '2020-10-24 19:26:17.000000', 'pavle.milic@synergysuite.com', 'Pavle', '+38267661215', null, null, 'pavle.milic@synergysuite.com', 'Milic', 1, null);
+--  INSERT INTO main.user_profile (id, created_date, modified_date, email, last_name, name, phone_number, rating, review_count, username, address_id, photo_id) VALUES (3, '2021-06-27 10:44:08.196000', '2021-06-27 10:44:08.196000', 'pavlee43@gmail.com', 'Milić', 'Pavle', '+38269122032', null, null, 'pavlee43@gmail.com', 3, null);
 select setval('main.user_profile_seq', 2);
 
 INSERT INTO main.user_profile_settings (user_profile_id, settings_id) VALUES (1, 1);
