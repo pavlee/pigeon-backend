@@ -16,8 +16,8 @@ Since the app is behind reverse proxy, resolving hosts by name is needed.
 Edit the `/etc/hosts` and add the following two lines:
 
 ```
-127.0.0.1 pigeon-rest.local
-127.0.0.1 keycloak.local
+127.0.0.1 pigeon-local-rest.com
+127.0.0.1 keycloak-local.com
 ``` 
 
 ### Step 3. Create resource directories
@@ -40,6 +40,9 @@ RESOURCE_DIR=/full/path/to/pigeon-resources/
 
 This tells the application where to store and look for image resources.
 
+For binding the **Keycloak Pigeon theme** take `/resources/keycloak-themes/pigeon` from the project, 
+put it somehere on your file system and edit `KEYCLOAK_THEME_PATH` in the `.env` accordingly.
+
 ### Step 4. Run the script
 
 Script is `run.sh` and is contained in the root of the project. Run `sh run.sh --build` 
@@ -53,7 +56,7 @@ for creating the users are implemented in the app itself. For acessing admin con
 in the browser type: 
 
 ```
-    http://keycloak.local/auth/
+    http://keycloak-local.com/auth/
 ```
 
 Username and password for test admin are `keycloak`.
