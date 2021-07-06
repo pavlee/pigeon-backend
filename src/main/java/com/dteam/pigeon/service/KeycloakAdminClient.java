@@ -1,5 +1,6 @@
 package com.dteam.pigeon.service;
 
+import com.dteam.pigeon.controller.exception.NotFoundException;
 import com.dteam.pigeon.enums.SecurityRole;
 import com.dteam.pigeon.exception.keycloak.ClientAppRepresentationNotFoundException;
 import com.dteam.pigeon.exception.keycloak.KCServerConnexionException;
@@ -8,12 +9,6 @@ import com.dteam.pigeon.model.DelivererProfile;
 import com.dteam.pigeon.model.UserProfile;
 import com.dteam.pigeon.model.base.Profile;
 import com.dteam.pigeon.service.util.CustomMapper;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Optional;
-import java.util.stream.Collectors;
-import javax.annotation.PostConstruct;
-import javax.ws.rs.core.Response;
 import org.apache.commons.lang3.tuple.ImmutablePair;
 import org.keycloak.admin.client.Keycloak;
 import org.keycloak.admin.client.resource.RealmResource;
@@ -28,6 +23,13 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+
+import javax.annotation.PostConstruct;
+import javax.ws.rs.core.Response;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 public class KeycloakAdminClient {
@@ -148,27 +150,45 @@ public class KeycloakAdminClient {
         if (userToAdd.getClientRoles() != null && userToAdd.getClientRoles().containsKey(clientId))
             addClientRolesToUser(userId, this.clientId, userToAdd.getClientRoles().get(clientId));
 
-        log.info("User created with userId: {} \n", userId);
+        UserResource user = usersResource.get(userId);
+        user.sendVerifyEmail();
+
+        log.info(String.format("Created new user with id %s", userId));
         return findUserByUUID(userId);
     }
 
-    public UserRepresentation updateUserWithCredentials(UserRepresentation userToUpdate, CredentialRepresentation credentialRepresentation) {
-        String userId = (userToUpdate.getId() == null || userToUpdate.getId().isEmpty()) ? usersResource.search(userToUpdate.getUsername()).get(0).getId() : userToUpdate.getId();
-        UserResource userResource = realmResource.users().get(userId);
+    public UserRepresentation updateUser(Profile profile, Profile currentProfile) {
+        String originalEmail = currentProfile.getEmail();
+        boolean hasEmailChanged = !originalEmail.equals(profile.getEmail());
+        String currentEmail = hasEmailChanged ? originalEmail : profile.getEmail();
+        UserRepresentation keycloakUser = mapAppUserToKeycloakRepresentation(profile, currentEmail);
 
-        UserRepresentation userBeforeUpdate = userResource.toRepresentation();
-        if (credentialRepresentation != null) {
-            // Define password credential
-            credentialRepresentation.setTemporary(false);
-            credentialRepresentation.setType(CredentialRepresentation.PASSWORD);
-            // Set password credential
-            userBeforeUpdate.setCredentials(Arrays.asList(credentialRepresentation));
+        if (keycloakUser.getId() == null) {
+            throw new NotFoundException(String.format("User with username %s does not exist", currentEmail));
         }
 
-        userBeforeUpdate = CustomMapper.customMap(userToUpdate);
-        userResource.update(userBeforeUpdate);
-        log.info("User updated with basic infos ! \n");
+        String userId = keycloakUser.getId();
+
+        UserResource userResource = realmResource.users().get(userId);
+        keycloakUser = CustomMapper.customMap(keycloakUser);
+        userResource.update(keycloakUser);
+        if (hasEmailChanged)
+            userResource.sendVerifyEmail();
+        log.info(String.format("Updated user %s with new details", userId));
         return findUserByUUID(userId);
+    }
+
+    public void sendResetPasswordEmail(Profile profile) {
+        UserRepresentation keycloakUser = mapAppUserToKeycloakRepresentation(profile, profile.getUsername());
+
+        if (keycloakUser.getId() == null) {
+            throw new NotFoundException(String.format("User with username %s does not exist", profile.getUsername()));
+        }
+
+        String userId = keycloakUser.getId();
+        UserResource userResource = realmResource.users().get(userId);
+        userResource.executeActionsEmail(Arrays.asList("UPDATE_PASSWORD"));
+        log.info(String.format("Send password reset email link to uer %s", userId));
     }
 
     /**
@@ -276,23 +296,18 @@ public class KeycloakAdminClient {
         return true;
     }
 
-    public UserRepresentation mapAppUserToKeycloakRepresentation(Profile user) {
+    public UserRepresentation mapAppUserToKeycloakRepresentation(Profile user, String currentUsername) {
         boolean nonExistingUser = false;
-        UserRepresentation destination = getUsersResource().search(user.getEmail()).stream().findFirst().orElse(null);
+        UserRepresentation destination = getUsersResource().search(currentUsername).stream().findFirst().orElse(null);
         if (destination == null) {
             destination = new UserRepresentation();
             nonExistingUser = true;
         }
 
+        destination.setEmail(user.getEmail());
         destination.setUsername(user.getUsername());
         destination.setFirstName(user.getName());
-
-        if (user instanceof UserProfile) {
-            UserProfile userProfile = (UserProfile) user;
-            destination.setLastName(userProfile.getLastName());
-        }
-
-        destination.setEmail(user.getEmail());
+        destination.setLastName(user.getLastName());
 
         if (nonExistingUser) {
             // add roles to the new user

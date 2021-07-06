@@ -3,9 +3,8 @@ package com.dteam.pigeon.model.base;
 import com.dteam.pigeon.model.Address;
 import com.dteam.pigeon.model.Image;
 import com.dteam.pigeon.model.UserSetting;
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.annotation.JsonSetter;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
@@ -17,6 +16,8 @@ import javax.persistence.Transient;
 import java.util.Set;
 
 @MappedSuperclass
+@NoArgsConstructor
+@Data
 public abstract class Profile extends Base {
 
     /**
@@ -26,6 +27,9 @@ public abstract class Profile extends Base {
 
     @Column(length = 30)
     protected String name;
+
+    @Column(length = 30)
+    private String lastName;
 
     protected String username;
 
@@ -39,99 +43,27 @@ public abstract class Profile extends Base {
 
     protected String phoneNumber;
 
-    // ovo se apdejtuje kroz posebni endpoint
-    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     protected Double rating;
 
-    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     protected Integer reviewCount;
 
     @ManyToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     protected Set<UserSetting> settings;
 
     @Transient
-    protected String password;
+    protected transient String password;
 
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
+    public Profile(String name, String lastName, String username, String email, Image photo, Address address, String phoneNumber) {
         this.name = name;
-    }
-
-    public String getUsername() {
-        return username;
-    }
-
-    public void setUsername(String username) {
+        this.lastName = lastName;
         this.username = username;
-    }
-
-    public Image getPhoto() {
-        return photo;
-    }
-
-    public void setPhoto(Image photo) {
-        this.photo = photo;
-    }
-
-    public Address getAddress() {
-        return address;
-    }
-
-    public void setAddress(Address address) {
-        this.address = address;
-    }
-
-    public Double getRating() {
-        return rating;
-    }
-
-    public void setRating(Double rating) {
-        this.rating = rating;
-    }
-
-    public Integer getReviewCount() {
-        return reviewCount;
-    }
-
-    public void setReviewCount(Integer reviewCount) {
-        this.reviewCount = reviewCount;
-    }
-
-    @JsonIgnore
-    public Set<UserSetting> getSettings() {
-        return settings;
-    }
-
-    public void setSettings(Set<UserSetting> settings) {
-        this.settings = settings;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
         this.email = email;
-    }
-
-    @JsonIgnore
-    public String getPassword() {
-        return password;
-    }
-
-    @JsonSetter
-    public void setPassword(String password) {
-        this.password = password;
-    }
-
-    public String getPhoneNumber() {
-        return phoneNumber;
-    }
-
-    public void setPhoneNumber(String phoneNumber) {
+        this.photo = photo;
+        this.address = address;
         this.phoneNumber = phoneNumber;
     }
+
+    abstract public Long getId();
+    abstract public void setId(Long id);
+
 }

@@ -1,21 +1,26 @@
 package com.dteam.pigeon.model;
 
 import com.dteam.pigeon.model.base.Profile;
-import java.util.Set;
-import javax.persistence.CascadeType;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
 import javax.persistence.Column;
 import javax.persistence.Entity;
-import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
-import javax.persistence.OneToMany;
 import javax.persistence.OneToOne;
 import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
 
 @Entity
 @Table(schema = "main")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class DelivererProfile extends Profile {
 
     /**
@@ -31,18 +36,21 @@ public class DelivererProfile extends Profile {
     @Column(length = 13)
     private String jmbg;
 
-    @Column(columnDefinition = "TEXT")
-    private String description;
-
     @OneToOne
     private Image idDocumentPhoto;
 
-    private Integer numberOfVehicles;
-
-    @OneToMany(mappedBy = "deliverer", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
-    private Set<Tariff> tariffs;
-
     private boolean legalEntity;
+
+    public DelivererProfile(Long id) {
+        this.id = id;
+    }
+
+    public DelivererProfile(Long id, String jmbg, String name, String lastName, String username, String email, Image photo, Address address, String phoneNumber, boolean legalEntity) {
+        super(name, lastName, username, email, photo, address, phoneNumber);
+        this.jmbg = jmbg;
+        this.legalEntity = legalEntity;
+        this.id = id;
+    }
 
     public Long getId() {
         return id;
@@ -52,51 +60,4 @@ public class DelivererProfile extends Profile {
         this.id = id;
     }
 
-    public String getJmbg() {
-        return jmbg;
-    }
-
-    public void setJmbg(String jmbg) {
-        this.jmbg = jmbg;
-    }
-
-    public Image getIdDocumentPhoto() {
-        return idDocumentPhoto;
-    }
-
-    public void setIdDocumentPhoto(Image idDocumentPhoto) {
-        this.idDocumentPhoto = idDocumentPhoto;
-    }
-
-    public Integer getNumberOfVehicles() {
-        return numberOfVehicles;
-    }
-
-    public void setNumberOfVehicles(Integer numberOfVehicles) {
-        this.numberOfVehicles = numberOfVehicles;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
-    }
-
-    public Set<Tariff> getTariffs() {
-        return tariffs;
-    }
-
-    public void setTariffs(Set<Tariff> tariffs) {
-        this.tariffs = tariffs;
-    }
-
-    public boolean isLegalEntity() {
-        return legalEntity;
-    }
-
-    public void setLegalEntity(boolean legalEntity) {
-        this.legalEntity = legalEntity;
-    }
 }

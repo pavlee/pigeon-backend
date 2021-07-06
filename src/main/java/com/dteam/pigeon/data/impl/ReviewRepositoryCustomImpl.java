@@ -2,14 +2,15 @@ package com.dteam.pigeon.data.impl;
 
 import com.dteam.pigeon.data.api.ReviewRepositoryCustom;
 import com.dteam.pigeon.model.Review;
-import java.util.List;
-import javax.persistence.EntityManager;
-import javax.persistence.PersistenceContext;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+
+import javax.persistence.EntityManager;
+import javax.persistence.PersistenceContext;
+import java.util.List;
 
 @Service
 public class ReviewRepositoryCustomImpl implements ReviewRepositoryCustom {
@@ -17,8 +18,8 @@ public class ReviewRepositoryCustomImpl implements ReviewRepositoryCustom {
 	@PersistenceContext
 	private EntityManager em;
 
-	public Page<Review> findByUsername(String username, Pageable pageable) {
-		String queryBase = "FROM Review r";
+	public Page<Review> findByUserID(Long userId, Pageable pageable) {
+		String queryBase = "FROM Review r WHERE r.userId = :userId";
 		String query = "SELECT r " + queryBase;
 		String countQuery = "SELECT COUNT(r) " + queryBase;
 
@@ -28,16 +29,45 @@ public class ReviewRepositoryCustomImpl implements ReviewRepositoryCustom {
 		}
 
 		List<Review> reviews = em.createQuery(query, Review.class)
-//				.setParameter("username", username)
+				.setParameter("userId", userId)
 				.setFirstResult((int) pageable.getOffset())
 				.setMaxResults(pageable.getPageSize())
 				.getResultList();
 
 		Long totalCount = em.createQuery(countQuery, Long.class)
-//				.setParameter("username", username)
+				.setParameter("userId", userId)
 				.getSingleResult();
 		return new PageImpl<>(reviews, pageable, totalCount);
 	}
 
-	
+	public Page<Review> findByPosterID(Long posterID, Pageable pageable) {
+		String queryBase = "FROM Review r WHERE r.posterId = :posterID";
+		String query = "SELECT r " + queryBase;
+		String countQuery = "SELECT COUNT(r) " + queryBase;
+
+		Sort.Order sort = pageable.getSort().get().findFirst().orElse(null);
+		if (sort != null) {
+			query += " ORDER BY " + sort.getProperty() + " " + sort.getDirection().name();
+		}
+
+		List<Review> reviews = em.createQuery(query, Review.class)
+				.setParameter("posterID", posterID)
+				.setFirstResult((int) pageable.getOffset())
+				.setMaxResults(pageable.getPageSize())
+				.getResultList();
+
+		Long totalCount = em.createQuery(countQuery, Long.class)
+				.setParameter("posterID", posterID)
+				.getSingleResult();
+		return new PageImpl<>(reviews, pageable, totalCount);
+	}
+
+	public List<Review> findByDeliveryID(Long deliveryId) {
+		String query = "SELECT r FROM Review r WHERE r.deliveryId = :deliveryId";
+		List<Review> reviews = em.createQuery(query, Review.class)
+				.setParameter("deliveryId", deliveryId)
+				.getResultList();
+		return reviews;
+	}
+
 }

@@ -1,6 +1,10 @@
 package com.dteam.pigeon.model;
 
-import javax.persistence.Column;
+import com.dteam.pigeon.model.base.Profile;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
@@ -8,10 +12,11 @@ import javax.persistence.Id;
 import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
 
-import com.dteam.pigeon.model.base.Profile;
-
 @Entity
 @Table(schema = "main")
+@Data
+@NoArgsConstructor
+@Builder
 public class UserProfile extends Profile {
 
 	/**
@@ -24,8 +29,14 @@ public class UserProfile extends Profile {
 	@SequenceGenerator(name = "user_profile_gen", sequenceName = "user_profile_seq")
 	private Long id;
 
-	@Column(length = 30)
-	private String lastName;
+	public UserProfile(Long id) {
+		this.id = id;
+	}
+
+	public UserProfile(Long id, String name, String lastName, String username, String email, Image photo, Address address, String phoneNumber) {
+		super(name, lastName, username, email, photo, address, phoneNumber);
+		this.id = id;
+	}
 
 	public Long getId() {
 		return id;
@@ -34,13 +45,4 @@ public class UserProfile extends Profile {
 	public void setId(Long id) {
 		this.id = id;
 	}
-
-	public String getLastName() {
-		return lastName;
-	}
-
-	public void setLastName(String lastName) {
-		this.lastName = lastName;
-	}
-
 }
