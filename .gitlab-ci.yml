@@ -16,7 +16,7 @@ mvn-package:
       - ~/.m2/repository/
 
 build:
-  image: docker:19.03.12
+  image: docker:stable
   stage: package
   before_script:
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
