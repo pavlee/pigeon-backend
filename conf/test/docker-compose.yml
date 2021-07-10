@@ -3,6 +3,10 @@ version: '3.7'
 volumes:
   pg_data:
     driver: local
+  nginx_vhost:
+    driver: local
+  nginx_html:
+    driver: local
 
 services:
   postgres:
@@ -27,6 +31,8 @@ services:
     volumes:
       - ${KEYCLOAK_THEME_PATH}:/opt/jboss/keycloak/themes/pigeon
       - /etc/localtime:/etc/localtime:ro
+      - /etc/nginx/certs/test.pigeon-auth.ga/fullchain.pem:/etc/x509/https/tls.crt
+      - /etc/nginx/certs/test.pigeon-auth.ga/privkey.pem:/etc/x509/https/tls.key
     restart: on-failure:10
     ports:
       - 8080:8080
@@ -40,6 +46,8 @@ services:
       #KEYCLOAK_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
       VIRTUAL_HOST: ${KEYCLOAK_ALIAS}
       VIRTUAL_PORT: 8080
+      LETSENCRYPT_HOST: ${KEYCLOAK_ALIAS}
+      LETSENCRYPT_EMAIL: pavlee43@gmail.com
       PROXY_ADDRESS_FORWARDING: "true"
     networks:
       default:
@@ -48,7 +56,7 @@ services:
     depends_on:
       - postgres
   pigeon-rest:
-    image: pigeon-rest
+    image: registry.gitlab.com/pakaa/pigeon-backend:latest
     container_name: test_pigeon
     restart: on-failure:10
     env_file: .env
@@ -61,6 +69,8 @@ services:
     environment:
       VIRTUAL_HOST: ${PIGEON_ALIAS}
       VIRTUAL_PORT: 8081
+      LETSENCRYPT_HOST: ${PIGEON_ALIAS}
+      LETSENCRYPT_EMAIL: pavlee43@gmail.com
     networks:
       default:
         aliases:
@@ -75,7 +85,10 @@ services:
     volumes:
       #- ./conf/test/nginx.conf:/etc/nginx/nginx.conf
       - /var/run/docker.sock:/tmp/docker.sock:ro
+      - /opt/certs:/etc/nginx/certs:ro
+      - nginx_vhost:/etc/nginx/vhost.d
       - ./nginx/default_location:/etc/nginx/vhost.d/default_location
+      - nginx_html:/usr/share/nginx/html
       - ${RESOURCE_DIR}:/static/
     ports:
       - 80:80
@@ -85,6 +98,21 @@ services:
         aliases:
           - nginx
           - ${KEYCLOAK_ALIAS}
+  nginx-companion:
+    image: jrcs/letsencrypt-nginx-proxy-companion
+    container_name: test_nginx_companion
+    restart: on-failure:10
+    volumes:
+      - /opt/certs:/etc/nginx/certs:rw
+      - nginx_vhost:/etc/nginx/vhost.d
+      - nginx_html:/usr/share/nginx/html
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    environment:
+      NGINX_PROXY_CONTAINER: test_nginx
+    networks:
+      default:
+        aliases:
+          - nginx-companion
 
 # Po default-u Docker Engine generise subnet, ako se ne specificira moze da se konfliktuje sa 172.22...
 networks:
