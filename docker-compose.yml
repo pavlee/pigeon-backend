@@ -26,6 +26,8 @@ services:
     container_name: test_keycloak
     volumes:
       - ${KEYCLOAK_THEME_PATH}:/opt/jboss/keycloak/themes/pigeon
+      #- /opt/resources/pigeon/config/keycloak/standalone.xml:/opt/jboss/keycloak/standalone/configuration/standalone.xml
+      #- /opt/resources/pigeon/config/keycloak/standalone-ha.xml:/opt/jboss/keycloak/standalone/configuration/standalone-ha.xml
       - /etc/localtime:/etc/localtime:ro
     restart: on-failure:10
     ports:
