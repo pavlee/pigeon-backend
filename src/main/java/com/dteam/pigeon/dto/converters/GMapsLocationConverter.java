@@ -15,6 +15,7 @@ public class GMapsLocationConverter {
                 .address(location.getAddress())
                 .latitude(location.getLatitude())
                 .longitude(location.getLongitude())
+                .municipality(MunicipalityConverter.toDTO(location.getMunicipality()))
                 .build();
         return dto;
     }
@@ -29,6 +30,7 @@ public class GMapsLocationConverter {
                 .address(dto.getAddress())
                 .latitude(dto.getLatitude())
                 .longitude(dto.getLongitude())
+                .municipality(MunicipalityConverter.fromDTO(dto.getMunicipality()))
                 .build();
         return location;
     }

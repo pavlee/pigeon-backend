@@ -19,5 +19,6 @@ public class GMapsLocationDTO {
     private String address;
     private BigDecimal latitude;
     private BigDecimal longitude;
+    private MunicipalityDTO municipality;
 
 }

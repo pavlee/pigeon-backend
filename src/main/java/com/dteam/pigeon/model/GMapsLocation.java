@@ -1,19 +1,20 @@
 package com.dteam.pigeon.model;
 
+import com.dteam.pigeon.model.codelist.Municipality;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.io.Serializable;
-import java.math.BigDecimal;
-
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.ManyToOne;
 import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
+import java.io.Serializable;
+import java.math.BigDecimal;
 
 @Entity
 @Table(schema = "main")
@@ -33,6 +34,9 @@ public class GMapsLocation implements Serializable {
 	@SequenceGenerator(name = "gmaps_location_gen", sequenceName = "gmaps_location_seq")
 	private Long id;
 
+	@ManyToOne
+	private Municipality municipality;
+
 	private String place;
 	private String address;
 	private BigDecimal latitude;
@@ -46,35 +50,4 @@ public class GMapsLocation implements Serializable {
 		this.id = id;
 	}
 
-	public BigDecimal getLatitude() {
-		return latitude;
-	}
-
-	public void setLatitude(BigDecimal latitude) {
-		this.latitude = latitude;
-	}
-
-	public BigDecimal getLongitude() {
-		return longitude;
-	}
-
-	public void setLongitude(BigDecimal longitude) {
-		this.longitude = longitude;
-	}
-
-	public String getPlace() {
-		return place;
-	}
-
-	public void setPlace(String place) {
-		this.place = place;
-	}
-
-	public String getAddress() {
-		return address;
-	}
-
-	public void setAddress(String address) {
-		this.address = address;
-	}
 }

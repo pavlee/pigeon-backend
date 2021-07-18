@@ -1,14 +1,16 @@
 set schema 'main';
 
 -- MISC
-INSERT INTO main.gmaps_location (id, latitude, longitude, place, address) VALUES (1, 1289312371289318.00, 2392203203902390.00, 'Orahovo', 'Brace Rajt 28');
-INSERT INTO main.gmaps_location (id, latitude, longitude, place, address) VALUES (2, 1289312371289318.00, 2392203203902390.00, 'Podgorica', 'Spasoja Raspopovica 29');
-select setval('main.gmaps_location_seq', 2);
+INSERT INTO main.gmaps_location (id, latitude, longitude, place, address, municipality_id) VALUES (1, 1289312371289318.00, 2392203203902390.00, 'Orahovo', 'Brace Rajt 28', 1);
+INSERT INTO main.gmaps_location (id, latitude, longitude, place, address, municipality_id) VALUES (2, 1289312371289318.00, 2392203203902390.00, 'Podgorica', 'Spasoja Raspopovica 29', 1);
+INSERT INTO main.gmaps_location (id, latitude, longitude, place, address, municipality_id) VALUES (3, 1289312371289318.00, 2392203203902390.00, 'Niksic', 'Mila Djukanovica 98', 3);
+INSERT INTO main.gmaps_location (id, latitude, longitude, place, address, municipality_id) VALUES (4, 1289312371289318.00, 2392203203902390.00, 'Bijelo Polje', 'Seada Mahmutovica 7', 7);
+select setval('main.gmaps_location_seq', 5);
 
 INSERT INTO main.address (id, created_date, modified_date, address, place_id) VALUES (1, null, null, 'Adresa iz slobodnog polja', 1);
 INSERT INTO main.address (id, created_date, modified_date, address, place_id) VALUES (53, null, null, 'Adresa iz slobodnog polja', 2);
 INSERT INTO main.address (id, created_date, modified_date, address, place_id) VALUES (3, null, null, 'Adresa iz slobodnog polja', null);
-select setval('main.address_seq', 2);
+select setval('main.address_seq', 4);
 
 INSERT INTO main.image (id, created_date, modified_date, main, path, thumbnail_path) VALUES (1, '2020-10-24 11:10:46.009000', '2020-10-24 11:10:46.009000', false, '24102020T111045.jpg', '24102020T111045.jpg');
 INSERT INTO main.image (id, created_date, modified_date, main, path, thumbnail_path) VALUES (52, '2020-10-24 19:32:29.954000', '2020-10-24 19:32:29.954000', true, '24102020T193229.jpg', '24102020T193229.jpg');
@@ -38,8 +40,9 @@ select setval('main.user_profile_seq', 2);
 INSERT INTO main.user_profile_settings (user_profile_id, settings_id) VALUES (1, 1);
 
 -- DELIVERY MOCK
-INSERT INTO main.delivery (id, created_date, modified_date, deleted, description, price, time_started, time_confirmed, title, views, visible, weight_category, weight, deliverer_id, location_id, target_location_id, user_id, status) VALUES (1, '2020-10-24 19:28:39.459000', null, false, 'Treba mi neko da mi ponese ova 2 dzaka krtole dolje u Podgoricu', 0.00, '2020-10-24 10:00:00.459000', '2020-10-24 15:00:00.459000', '2 dzaka krompira', 0, false, 'MEDIUM', 20, 2, 1, 2, 2, 'SUCCESSFUL');
-select setval('main.delivery_seq', 1);
+INSERT INTO main.delivery (id, created_date, modified_date, deleted, description, price, time_started, time_confirmed, title, views, visible, weight_category, weight, deliverer_id, location_id, target_location_id, user_id, status) VALUES (1, '2020-10-24 19:28:39.459000', null, false, 'Treba mi neko da mi ponese ova 2 dzaka krtole dolje u Podgoricu', 3.00, '2020-10-24 10:00:00.459000', '2020-10-24 15:00:00.459000', '2 dzaka krompira', 0, false, 'MEDIUM', 20.00, 2, 1, 2, 2, 'SUCCESSFUL');
+INSERT INTO main.delivery (id, created_date, modified_date, deleted, description, price, time_started, time_confirmed, title, views, visible, weight_category, weight, deliverer_id, location_id, target_location_id, user_id, status) VALUES (2, '2020-10-23 19:28:39.459000', null, false, 'Ves masina da se ponese do Pljevalja', 10.00, null, null, 'Ves masina', 0, false, 'MEDIUM', 90.00, 2, 3, 4, 2, 'SUCCESSFUL');
+select setval('main.delivery_seq', 3);
 
 INSERT INTO main.delivery_photo (delivery_id, photo_id) VALUES (1, 52);
 

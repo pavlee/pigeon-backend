@@ -9,6 +9,7 @@ import com.dteam.pigeon.service.DeliveryService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Sort.Direction;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -19,6 +20,9 @@ import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @RestController
@@ -36,9 +40,16 @@ public class DeliveryController {
 			@RequestParam(value = "page", defaultValue = "0") Integer page,
 			@RequestParam(value = "pageSize", defaultValue = "12") Integer pageSize,
 			@RequestParam(value = "sortColumn", defaultValue = "createdDate") String sortColumn,
-			@RequestParam(value = "sortDirection", defaultValue = "DESC") Direction sortDirection)
+			@RequestParam(value = "sortDirection", defaultValue = "DESC") Direction sortDirection,
+			@RequestParam(value = "municipality", required = false) List<String> municipalities,
+			@RequestParam(value = "dateFrom", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateFrom,
+			@RequestParam(value = "priceFrom", required = false) BigDecimal priceFrom,
+			@RequestParam(value = "priceTo", required = false) BigDecimal priceTo,
+			@RequestParam(value = "weightFrom", required = false) BigDecimal weightFrom,
+			@RequestParam(value = "weightTo", required = false) BigDecimal weightTo)
 	{
-		Page<Delivery> result = deliveryService.listDeliveries(page, pageSize, sortColumn, sortDirection);
+		Page<Delivery> result = deliveryService.listDeliveries(dateFrom, priceFrom, priceTo, weightFrom, weightTo, municipalities,
+				page, pageSize, sortColumn, sortDirection);
 
 		List<DeliveryDTO> dtos = DeliveryConverter.toDTOs(result.getContent());
 		Integer totalPages = result.getTotalPages();

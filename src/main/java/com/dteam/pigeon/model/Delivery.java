@@ -88,7 +88,7 @@ public class Delivery extends Base {
     private Date timeConfirmed;
 
     private BigDecimal price;
-    private Integer weight;
+    private BigDecimal weight;
 
     public Delivery(Long id) {
         this.id = id;
