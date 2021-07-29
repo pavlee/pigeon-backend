@@ -86,6 +86,7 @@ public class Delivery extends Base {
 
     private Date timeStarted;
     private Date timeConfirmed;
+    private Date deadline;
 
     private BigDecimal price;
     private BigDecimal weight;

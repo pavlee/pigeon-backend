@@ -1,5 +1,6 @@
 package com.dteam.pigeon.controller;
 
+import com.dteam.pigeon.controller.exception.NotFoundException;
 import com.dteam.pigeon.data.api.DeliveryRepository;
 import com.dteam.pigeon.dto.DeliveryDTO;
 import com.dteam.pigeon.dto.PageableDTO;
@@ -22,7 +23,6 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.List;
 
 @RestController
@@ -67,6 +67,13 @@ public class DeliveryController {
 	public DeliveryDTO createDelivery(@RequestPart("delivery") DeliveryDTO deliveryDTO, @RequestPart("files") MultipartFile[] files) {
 		Delivery delivery = DeliveryConverter.fromDTO(deliveryDTO);
 		delivery = deliveryService.createDelivery(delivery, files);
+		return DeliveryConverter.toDTO(delivery);
+	}
+
+	@GetMapping("/{id}")
+	public DeliveryDTO getDeliveryByID(@PathVariable("id") Long id) {
+		Delivery delivery = deliveryRepository.findById(id)
+				.orElseThrow(() -> new NotFoundException(String.format("Delivery with ID %d could not be found", id)));
 		return DeliveryConverter.toDTO(delivery);
 	}
 	

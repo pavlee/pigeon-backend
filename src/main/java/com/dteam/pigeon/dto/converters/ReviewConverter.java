@@ -2,6 +2,7 @@ package com.dteam.pigeon.dto.converters;
 
 import com.dteam.pigeon.dto.ReviewDTO;
 import com.dteam.pigeon.model.Review;
+import com.dteam.pigeon.model.enums.ReviewType;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,7 +27,7 @@ public class ReviewConverter {
                 .id(review.getId())
                 .review(review.getReview())
                 .deliveryId(review.getDeliveryId())
-                .reviewType(review.getReviewType())
+                .reviewType(review.getReviewType().name())
                 .postedBy(review.getPostedBy())
                 .posterId(review.getPosterId())
                 .userId(review.getUserId())
@@ -45,7 +46,7 @@ public class ReviewConverter {
         Review review = Review.builder()
                 .id(dto.getId())
                 .review(dto.getReview())
-                .reviewType(dto.getReviewType())
+                .reviewType(ReviewType.valueOf(dto.getReviewType()))
                 .stars(dto.getStars()).build();
 
         return review;

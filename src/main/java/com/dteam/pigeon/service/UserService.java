@@ -23,7 +23,6 @@ import org.springframework.transaction.annotation.Transactional;
 import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 
@@ -45,6 +44,16 @@ public class UserService {
 
 	@PersistenceContext
 	private EntityManager em;
+
+	public UserProfile getUserByID(Long id) {
+		return userRepository.findById(id)
+				.orElseThrow(() -> new NotFoundException(String.format("Couldn't find user with id %d", id)));
+	}
+
+	public DelivererProfile getDelivererByID(Long id) {
+		return delivererRepository.findById(id)
+				.orElseThrow(() -> new NotFoundException(String.format("Couldn't find deliverer with id %d", id)));
+	}
 
 	public Profile getUser(String username) {
 		Profile profile = userRepository.findByUsername(username).stream().findFirst().orElse(null);

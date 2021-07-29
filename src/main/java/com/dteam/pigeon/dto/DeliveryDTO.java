@@ -36,6 +36,7 @@ public class DeliveryDTO implements Serializable {
     private Long views;
     private Date timeStarted;
     private Date timeConfirmed;
+    private Date deadline;
     private BigDecimal price;
     private BigDecimal weight;
     private Long userReviewId;

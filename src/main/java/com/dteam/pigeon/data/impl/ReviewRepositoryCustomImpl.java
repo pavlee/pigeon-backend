@@ -2,6 +2,7 @@ package com.dteam.pigeon.data.impl;
 
 import com.dteam.pigeon.data.api.ReviewRepositoryCustom;
 import com.dteam.pigeon.model.Review;
+import com.dteam.pigeon.model.enums.ReviewType;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
@@ -17,6 +18,26 @@ public class ReviewRepositoryCustomImpl implements ReviewRepositoryCustom {
 
 	@PersistenceContext
 	private EntityManager em;
+
+	public List<Review> findAllByDeliveryAndPoster(Long deliveryId, Long posterId, ReviewType reviewType) {
+		return em.createNamedQuery(Review.FIND_ALL_BY_DELIVERY_AND_POSTER, Review.class)
+				.setParameter("deliveryId", deliveryId)
+				.setParameter("posterId", posterId)
+				.setParameter("reviewType", reviewType)
+				.getResultList();
+	}
+
+	public List<Review> findAllForUser(Long userId) {
+		return em.createNamedQuery(Review.FIND_ALL_FOR_USER, Review.class)
+				.setParameter("userId", userId)
+				.getResultList();
+	}
+
+	public List<Review> findAllForDeliverer(Long userId) {
+		return em.createNamedQuery(Review.FIND_ALL_FOR_DELIVERER, Review.class)
+				.setParameter("userId", userId)
+				.getResultList();
+	}
 
 	public Page<Review> findByUserID(Long userId, Pageable pageable) {
 		String queryBase = "FROM Review r WHERE r.userId = :userId";

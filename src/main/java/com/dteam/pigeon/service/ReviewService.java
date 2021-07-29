@@ -1,5 +1,7 @@
 package com.dteam.pigeon.service;
 
+import com.dteam.pigeon.controller.exception.BadInputException;
+import com.dteam.pigeon.controller.exception.ConflictException;
 import com.dteam.pigeon.data.api.DeliveryRepository;
 import com.dteam.pigeon.data.api.ReviewRepository;
 import com.dteam.pigeon.data.api.ReviewRepositoryCustom;
@@ -47,13 +49,11 @@ public class ReviewService {
         if (delivery != null) {
 
             if (delivery.getStatus() == DeliveryStatus.CANCELED) {
-                // TODO can't vote on canceled delivery
-                return null;
+                throw new BadInputException(String.format("Can't vote on a canceled delivery"));
             }
 
             if (delivery.getStatus() != DeliveryStatus.SUCCESSFUL && delivery.getStatus() != DeliveryStatus.FAILED) {
-                // TODO can vote only after delivery is in one of these phases
-                return null;
+                throw new BadInputException(String.format("In order to post a review a delivery needs to be in a completed state (successful or failed)"));
             }
 
             Date now = new Date();
@@ -66,15 +66,23 @@ public class ReviewService {
             // user that is reviewed
             Long userId = null;
 
-            boolean userReviewer = profile instanceof UserProfile && ReviewType.valueOf(review.getReviewType()) == ReviewType.DELIVERER;
-            boolean delivererReviewer = profile instanceof DelivererProfile && ReviewType.valueOf(review.getReviewType()) == ReviewType.USER;
+            boolean userReviewer = profile instanceof UserProfile && review.getReviewType() == ReviewType.DELIVERER;
+            boolean delivererReviewer = profile instanceof DelivererProfile && review.getReviewType() == ReviewType.USER;
 
             if (userReviewer) {
                 posterId = ((UserProfile) profile).getId();
                 userId = delivery.getDeliverer().getId();
+                List<Review> reviews = listReviewsByPosterAndDelivery(deliveryId, posterId, ReviewType.DELIVERER);
+                if (!reviews.isEmpty()) {
+                    throw new ConflictException(String.format("User can't post more than one review on a single delivery"));
+                }
             } else if (delivererReviewer) {
                 posterId = ((DelivererProfile) profile).getId();
                 userId = delivery.getUser().getId();
+                List<Review> reviews = listReviewsByPosterAndDelivery(deliveryId, posterId, ReviewType.USER);
+                if (!reviews.isEmpty()) {
+                    throw new ConflictException(String.format("User can't post more than one review on a single delivery"));
+                }
             } else {
                 // TODO throw exception
             }
@@ -86,8 +94,18 @@ public class ReviewService {
             review = reviewRepository.save(review);
             if (userReviewer) {
                 delivery.setUserReview(review);
+                List<Review> reviews = listReviewsByDelivererId(userId);
+                Double rating = calculateAverageRating(reviews);
+                UserProfile user = userService.getUserByID(userId);
+                user.setRating(rating);
+                userService.saveUser(user);
             } else if (delivererReviewer) {
                 delivery.setDelivererReview(review);
+                List<Review> reviews = listReviewsByUserId(userId);
+                Double rating = calculateAverageRating(reviews);
+                DelivererProfile user = userService.getDelivererByID(userId);
+                user.setRating(rating);
+                userService.saveUser(user);
             }
 
             deliveryRepository.save(delivery);
@@ -104,6 +122,14 @@ public class ReviewService {
         return reviewRepositoryCustom.findByUserID(userId, pagination);
     }
 
+    public List<Review> listReviewsByUserId(Long userId) {
+        return reviewRepositoryCustom.findAllForUser(userId);
+    }
+
+    public List<Review> listReviewsByDelivererId(Long delivererId) {
+        return reviewRepositoryCustom.findAllForDeliverer(delivererId);
+    }
+
     public Page<Review> listReviewsByPosterId(Long posterId, Integer page, Integer pageSize, String sortColumn, Sort.Direction sortDirection) {
         Sort sort = Sort.by(sortDirection, sortColumn);
         Pageable pagination = PageRequest.of(page, pageSize, sort);
@@ -112,6 +138,15 @@ public class ReviewService {
 
     public List<Review> listReviewsByDeliveryID(Long deliveryID) {
         return reviewRepositoryCustom.findByDeliveryID(deliveryID);
+    }
+
+    public List<Review> listReviewsByPosterAndDelivery(Long deliveryId, Long posterId, ReviewType reviewType) {
+        return reviewRepositoryCustom.findAllByDeliveryAndPoster(deliveryId, posterId, reviewType);
+    }
+
+    public Double calculateAverageRating(List<Review> reviews) {
+        Double starsTotal = reviews.stream().map(Review::getStars).reduce(0, Integer::sum).doubleValue();
+        return starsTotal / reviews.size();
     }
 
 }

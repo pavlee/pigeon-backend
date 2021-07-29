@@ -33,6 +33,7 @@ public class DeliveryConverter {
                 .targetLocation(GMapsLocationConverter.toDTO(delivery.getTargetLocation()))
                 .timeConfirmed(delivery.getTimeConfirmed())
                 .timeStarted(delivery.getTimeStarted())
+                .deadline(delivery.getDeadline())
                 .views(delivery.getViews())
                 .weight(delivery.getWeight())
                 .userReviewId(delivery.getUserReview() != null ? delivery.getUserReview().getId() : null)
@@ -54,6 +55,7 @@ public class DeliveryConverter {
                 .price(dto.getPrice())
                 .timeConfirmed(dto.getTimeConfirmed())
                 .timeStarted(dto.getTimeStarted())
+                .deadline(dto.getDeadline())
                 .weight(dto.getWeight())
                 .build();
 
