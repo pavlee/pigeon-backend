@@ -62,12 +62,15 @@ public class DeliveryService {
 
         delivery = deliveryRepository.save(delivery);
 
-        for (MultipartFile file : files) {
-            try {
-                imageService.saveDeliveryPhoto(delivery, file, false);
-            } catch (Exception e) {
-                e.printStackTrace();
-                throw new InternalServerException(String.format("Erorr occurred when trying to save file '%s'", file.getOriginalFilename()));
+        if (files != null && files.length > 0) {
+            for (MultipartFile file : files) {
+                if (file == null) continue;
+                try {
+                    imageService.saveDeliveryPhoto(delivery, file, false);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    throw new InternalServerException(String.format("Erorr occurred when trying to save file '%s'", file.getOriginalFilename()));
+                }
             }
         }
 
